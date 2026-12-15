@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sanae-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSanae",
+  "ontologySha256": "2317dac440c4aab8fd5b9da874ac7d3096063bebcc4bb16b6a2e8150f4de2d9e",
+  "ontologyMetadataSha256": "8208b801fbc538637453428b63e063d9c838b91d6d8b0dcc5cc6b05353ea9f91",
+  "sdkTreeSha256": "e56e8c73de41797e6f3059109f69fb6c33293a7e8e7a097e24216a50053ed95d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "58d7112fd3fe93ca5778261835adccde88a3e4e1a3fd4b78ad9548cdba279828"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a4906dda8657bcf8935f86b7e0139a365ebf012b15000417c92dbeb48e71ea81"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dd255b26ea53b48116725b7d1c2e0539c3aa01f4084fe3498f89716b2a2e45bf"
+    },
+    {
+      "path": "sdk/ontology/actions/approveLabourLiberationGate.ts",
+      "sha256": "11895970958d356d563b454acb400170324a5237cfae2f73d59800318acbe486"
+    },
+    {
+      "path": "sdk/ontology/actions/attestSeedingOperation.ts",
+      "sha256": "27333b6d8464ee982c9fb000103a40d832e4a79dadbbd8dd9bb4da2e2b96c22f"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyHarvestAttestation.ts",
+      "sha256": "14d424dc1b17b79fbf78ff52a43b9f76affd1eddf4bd1fa24da1d322223526f6"
+    },
+    {
+      "path": "sdk/ontology/actions/generateSoilRegenerationReport.ts",
+      "sha256": "196fa2e59a91e2b1c8bd92c1c1af35c11b0471303aee6dd8226719345667fd36"
+    },
+    {
+      "path": "sdk/ontology/actions/logWeedingPass.ts",
+      "sha256": "dadfa8cdbdc587ec41b905c4e332bf95e45c61f18cebdde44b2bebd97d1f5c31"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFieldCell.ts",
+      "sha256": "40576ba41e00327c7e27578c39af48ec6fbb053a223f4028d63a43921996e331"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "716a7dd89591ef9e65e6fe01e0eb141a276b35f27ddb0fa17bf35e608946d7fd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5af6e4d8c9a258d710bd7082909d932acbaeb17eabe97b1c225c7ef9f06deae7"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldCell.ts",
+      "sha256": "67ea3193262fee23ec6d6ef77b34590b60fd201c7ea0c35f7d013d2790134718"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestAttestation.ts",
+      "sha256": "15b3a5fb734ccf6ada8ed14e59ccbe69c355ca13cd0bcd43f04556fe37a4ea42"
+    },
+    {
+      "path": "sdk/ontology/objects/LabourLiberationGate.ts",
+      "sha256": "993091e8fa5288ce7c1f5786f950f3cb474181f2383304d1f0bb498bc376519c"
+    },
+    {
+      "path": "sdk/ontology/objects/SeedingAttestation.ts",
+      "sha256": "2dfb5795479fa3025d02c1179db89578cff4d55baabb6d892b04cd94ed9b0942"
+    },
+    {
+      "path": "sdk/ontology/objects/SoilRegenerationReport.ts",
+      "sha256": "fa902cc4fa6994acb011772c3fdb93c83bbf39ba623d19c0a9c3b1bf157f4fbb"
+    },
+    {
+      "path": "sdk/ontology/objects/WeedingPassRecord.ts",
+      "sha256": "0916e642457a90ca7c3c5c80ac854fea04cb134415dbd99f08a759eb4ccf5730"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
