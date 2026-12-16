@@ -17,8 +17,20 @@ export namespace registerFieldCell {
       nullable: false;
       type: 'double';
     };
-    cellCode: {
-      displayName: 'CellCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cellId: {
+      displayName: 'CellId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    cellName: {
+      displayName: 'CellName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,10 +77,16 @@ export namespace registerFieldCell {
       nullable: true;
       type: 'timestamp';
     };
-    regionName: {
-      displayName: 'RegionName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     soilType: {
@@ -92,12 +110,16 @@ export namespace registerFieldCell {
   };
 
   /**
-   * Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.
+   * Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.
    */
   export interface Params {
     readonly areaHectares: ActionParam.PrimitiveType<'double'>;
 
-    readonly cellCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cellId: ActionParam.PrimitiveType<'string'>;
+
+    readonly cellName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,7 +135,9 @@ export namespace registerFieldCell {
 
     readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly regionName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly soilType?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerFieldCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.
+     * Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFieldCell.Params,
@@ -140,14 +164,16 @@ export namespace registerFieldCell {
 }
 
 /**
- * Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.
+ * Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} areaHectares
- * @param {ActionParam.PrimitiveType<"string">} cellCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cellId
+ * @param {ActionParam.PrimitiveType<"string">} cellName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -155,7 +181,8 @@ export namespace registerFieldCell {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} regionName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [soilType]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerFieldCell {
 export interface registerFieldCell extends ActionDefinition<registerFieldCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFieldCell';
-    description: 'Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.';
+    description: 'Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.';
     displayName: 'Register Field Cell';
     modifiedEntities: {
       FieldCell: {

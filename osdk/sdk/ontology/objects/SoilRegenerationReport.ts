@@ -17,17 +17,20 @@ import type {
 
 export namespace SoilRegenerationReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'erosionRiskLevel'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuditComplete'
-    | 'microbialActivityScore'
-    | 'nutrientRecoveryIndex'
-    | 'reportDate'
+    | 'isRegenerationConfirmed'
+    | 'nutrientIndex'
+    | 'ontologyVerificationState'
+    | 'organicMatterPercent'
+    | 'phLevel'
     | 'reportId'
+    | 'reportTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +39,12 @@ export namespace SoilRegenerationReport {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +66,6 @@ export namespace SoilRegenerationReport {
     /**
      *   property status: active
      *
-     *   display name: 'ErosionRiskLevel'
-     */
-    readonly erosionRiskLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +78,51 @@ export namespace SoilRegenerationReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuditComplete'
+     *   display name: 'IsRegenerationConfirmed'
      */
-    readonly isAuditComplete: $PropType['boolean'] | undefined;
+    readonly isRegenerationConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MicrobialActivityScore'
+     *   display name: 'NutrientIndex'
      */
-    readonly microbialActivityScore: $PropType['double'] | undefined;
+    readonly nutrientIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NutrientRecoveryIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nutrientRecoveryIndex: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportDate'
+     *   display name: 'OrganicMatterPercent'
      */
-    readonly reportDate: $PropType['timestamp'] | undefined;
+    readonly organicMatterPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PhLevel'
+     */
+    readonly phLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReportId'
      */
     readonly reportId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportTimestamp'
+     */
+    readonly reportTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface SoilRegenerationReport extends $ObjectTypeDefinition {
     strictProps: SoilRegenerationReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SoilRegenerationReport';
-    description: 'An audit report on soil health regeneration within a field cell, tracking nutrient recovery, microbial activity, and erosion metrics.';
+    description: 'An audit report documenting soil health metrics and regeneration outcomes for a field cell.';
     displayName: 'Soil Regeneration Report';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface SoilRegenerationReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fieldCell: $ObjectMetadata.Link<FieldCell, false>;
@@ -165,6 +186,12 @@ export interface SoilRegenerationReport extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +213,6 @@ export interface SoilRegenerationReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErosionRiskLevel'
-       */
-      erosionRiskLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +225,51 @@ export interface SoilRegenerationReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuditComplete'
+       *   display name: 'IsRegenerationConfirmed'
        */
-      isAuditComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegenerationConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MicrobialActivityScore'
+       *   display name: 'NutrientIndex'
        */
-      microbialActivityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      nutrientIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NutrientRecoveryIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      nutrientRecoveryIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportDate'
+       *   display name: 'OrganicMatterPercent'
        */
-      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      organicMatterPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PhLevel'
+       */
+      phLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReportId'
        */
       reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportTimestamp'
+       */
+      reportTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

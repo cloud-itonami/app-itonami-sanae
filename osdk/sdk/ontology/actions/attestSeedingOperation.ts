@@ -17,6 +17,12 @@ export namespace attestSeedingOperation {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,35 @@ export namespace attestSeedingOperation {
       nullable: true;
       type: 'boolean';
     };
-    operatorId: {
-      displayName: 'OperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    seedDensityPerM2: {
-      displayName: 'SeedDensityPerM2';
+    operationTimestamp: {
+      displayName: 'OperationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    seedingDensity: {
+      displayName: 'SeedingDensity';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    seedingDate: {
-      displayName: 'SeedingDate';
+    seedVariety: {
+      displayName: 'SeedVariety';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,19 +101,15 @@ export namespace attestSeedingOperation {
       nullable: false;
       type: 'string';
     };
-    viabilityScore: {
-      displayName: 'ViabilityScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
   };
 
   /**
-   * Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.
+   * Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.
    */
   export interface Params {
     readonly attestationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,23 +123,25 @@ export namespace attestSeedingOperation {
 
     readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seedDensityPerM2: ActionParam.PrimitiveType<'double'>;
+    readonly operationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly seedingDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly seedingDensity: ActionParam.PrimitiveType<'double'>;
+
+    readonly seedVariety: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly viabilityScore?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.
+     * Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestSeedingOperation.Params,
@@ -140,30 +156,32 @@ export namespace attestSeedingOperation {
 }
 
 /**
- * Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.
+ * Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"double">} seedDensityPerM2
- * @param {ActionParam.PrimitiveType<"timestamp">} seedingDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [operationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} seedingDensity
+ * @param {ActionParam.PrimitiveType<"string">} seedVariety
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [viabilityScore]
  */
 export interface attestSeedingOperation extends ActionDefinition<attestSeedingOperation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestSeedingOperation';
-    description: 'Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.';
+    description: 'Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.';
     displayName: 'Attest Seeding Operation';
     modifiedEntities: {
       SeedingAttestation: {

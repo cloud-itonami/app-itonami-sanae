@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyHarvestAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attestationId: {
+      displayName: 'AttestationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +53,32 @@ export namespace certifyHarvestAttestation {
       nullable: false;
       type: 'string';
     };
-    harvestDate: {
-      displayName: 'HarvestDate';
+    grainQualityGrade: {
+      displayName: 'GrainQualityGrade';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    harvestTimestamp: {
+      displayName: 'HarvestTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    harvestId: {
-      displayName: 'HarvestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isVerified: {
-      displayName: 'IsVerified';
+    isCertified: {
+      displayName: 'IsCertified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    qualityGrade: {
-      displayName: 'QualityGrade';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    storageLocation: {
-      displayName: 'StorageLocation';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -83,8 +95,8 @@ export namespace certifyHarvestAttestation {
       nullable: false;
       type: 'string';
     };
-    yieldTonsPerHectare: {
-      displayName: 'YieldTonsPerHectare';
+    yieldTonnesPerHectare: {
+      displayName: 'YieldTonnesPerHectare';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -92,9 +104,13 @@ export namespace certifyHarvestAttestation {
   };
 
   /**
-   * Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.
+   * Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.
    */
   export interface Params {
+    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,27 +121,27 @@ export namespace certifyHarvestAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harvestDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly grainQualityGrade?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly harvestId: ActionParam.PrimitiveType<'string'>;
+    readonly harvestTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly qualityGrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly storageLocation?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly yieldTonsPerHectare: ActionParam.PrimitiveType<'double'>;
+    readonly yieldTonnesPerHectare: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.
+     * Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyHarvestAttestation.Params,
@@ -140,30 +156,32 @@ export namespace certifyHarvestAttestation {
 }
 
 /**
- * Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.
+ * Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} harvestDate
- * @param {ActionParam.PrimitiveType<"string">} harvestId
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} [qualityGrade]
- * @param {ActionParam.PrimitiveType<"string">} [storageLocation]
+ * @param {ActionParam.PrimitiveType<"string">} [grainQualityGrade]
+ * @param {ActionParam.PrimitiveType<"timestamp">} harvestTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} yieldTonsPerHectare
+ * @param {ActionParam.PrimitiveType<"double">} yieldTonnesPerHectare
  */
 export interface certifyHarvestAttestation extends ActionDefinition<certifyHarvestAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyHarvestAttestation';
-    description: 'Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.';
+    description: 'Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.';
     displayName: 'Certify Harvest Attestation';
     modifiedEntities: {
       HarvestAttestation: {

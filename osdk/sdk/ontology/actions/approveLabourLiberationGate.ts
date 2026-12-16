@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveLabourLiberationGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvalTimestamp: {
+      displayName: 'ApprovalTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    currentApprovals: {
-      displayName: 'CurrentApprovals';
+    dividendCouplingRatio: {
+      displayName: 'DividendCouplingRatio';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,8 +59,8 @@ export namespace approveLabourLiberationGate {
       nullable: false;
       type: 'string';
     };
-    gateType: {
-      displayName: 'GateType';
+    gateStatus: {
+      displayName: 'GateStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,23 +71,29 @@ export namespace approveLabourLiberationGate {
       nullable: false;
       type: 'string';
     };
-    isSatisfied: {
-      displayName: 'IsSatisfied';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    requiredApprovals: {
-      displayName: 'RequiredApprovals';
+    labourHoursFreed: {
+      displayName: 'LabourHoursFreed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    satisfiedDate: {
-      displayName: 'SatisfiedDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,16 @@ export namespace approveLabourLiberationGate {
   };
 
   /**
-   * Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.
+   * Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.
    */
   export interface Params {
+    readonly approvalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentApprovals?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly dividendCouplingRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +129,17 @@ export namespace approveLabourLiberationGate {
 
     readonly gateId: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateType: ActionParam.PrimitiveType<'string'>;
+    readonly gateStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSatisfied: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly requiredApprovals?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly labourHoursFreed: ActionParam.PrimitiveType<'integer'>;
 
-    readonly satisfiedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace approveLabourLiberationGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.
+     * Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveLabourLiberationGate.Params,
@@ -140,30 +164,33 @@ export namespace approveLabourLiberationGate {
 }
 
 /**
- * Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.
+ * Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvalTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [currentApprovals]
+ * @param {ActionParam.PrimitiveType<"double">} [dividendCouplingRatio]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateType
+ * @param {ActionParam.PrimitiveType<"string">} gateStatus
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSatisfied
- * @param {ActionParam.PrimitiveType<"integer">} [requiredApprovals]
- * @param {ActionParam.PrimitiveType<"timestamp">} [satisfiedDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"integer">} labourHoursFreed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveLabourLiberationGate extends ActionDefinition<approveLabourLiberationGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveLabourLiberationGate';
-    description: 'Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.';
+    description: 'Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.';
     displayName: 'Approve Labour Liberation Gate';
     modifiedEntities: {
       LabourLiberationGate: {
