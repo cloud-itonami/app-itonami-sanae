@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldCell } from './FieldCell.js';
+import type { HarvestAttestation } from './HarvestAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,40 @@ import type {
 
 export namespace LabourLiberationGate {
   export type PropertyKeys =
+    | 'approvalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentApprovals'
+    | 'dividendCouplingRatio'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'gateId'
-    | 'gateType'
+    | 'gateStatus'
     | 'governanceStatus'
-    | 'isSatisfied'
-    | 'requiredApprovals'
-    | 'satisfiedDate'
+    | 'isApproved'
+    | 'labourHoursFreed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fieldCell: $SingleLinkAccessor<FieldCell>;
+    readonly harvestAttestation: $SingleLinkAccessor<HarvestAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalTimestamp'
+     */
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +60,9 @@ export namespace LabourLiberationGate {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentApprovals'
+     *   display name: 'DividendCouplingRatio'
      */
-    readonly currentApprovals: $PropType['integer'] | undefined;
+    readonly dividendCouplingRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +90,9 @@ export namespace LabourLiberationGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateType'
+     *   display name: 'GateStatus'
      */
-    readonly gateType: $PropType['string'] | undefined;
+    readonly gateStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +102,27 @@ export namespace LabourLiberationGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsSatisfied'
+     *   display name: 'IsApproved'
      */
-    readonly isSatisfied: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredApprovals'
+     *   display name: 'LabourHoursFreed'
      */
-    readonly requiredApprovals: $PropType['integer'] | undefined;
+    readonly labourHoursFreed: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SatisfiedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly satisfiedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface LabourLiberationGate extends $ObjectTypeDefinition {
     strictProps: LabourLiberationGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LabourLiberationGate';
-    description: 'A governance gate that must be satisfied before sanae can deploy live robotic actuation, ensuring displacement-dividend coupling and human oversight.';
+    description: 'A governance gate controlling displacement-dividend coupling for agricultural labour liberation decisions.';
     displayName: 'Labour Liberation Gate';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface LabourLiberationGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fieldCell: $ObjectMetadata.Link<FieldCell, false>;
+      harvestAttestation: $ObjectMetadata.Link<HarvestAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalTimestamp'
+       */
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +207,9 @@ export interface LabourLiberationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentApprovals'
+       *   display name: 'DividendCouplingRatio'
        */
-      currentApprovals: $PropertyDef<'integer', 'nullable', 'single'>;
+      dividendCouplingRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +237,9 @@ export interface LabourLiberationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateType'
+       *   display name: 'GateStatus'
        */
-      gateType: $PropertyDef<'string', 'nullable', 'single'>;
+      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +249,27 @@ export interface LabourLiberationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSatisfied'
+       *   display name: 'IsApproved'
        */
-      isSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredApprovals'
+       *   display name: 'LabourHoursFreed'
        */
-      requiredApprovals: $PropertyDef<'integer', 'nullable', 'single'>;
+      labourHoursFreed: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SatisfiedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      satisfiedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

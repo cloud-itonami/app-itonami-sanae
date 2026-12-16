@@ -18,18 +18,20 @@ import type {
 export namespace SeedingAttestation {
   export type PropertyKeys =
     | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'operatorId'
-    | 'seedDensityPerM2'
-    | 'seedingDate'
+    | 'ontologyVerificationState'
+    | 'operationTimestamp'
+    | 'repositoryAnchorId'
+    | 'seedingDensity'
+    | 'seedVariety'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viabilityScore';
+    | 'validationDigest';
 
   export interface Links {
     readonly fieldCell: $SingleLinkAccessor<FieldCell>;
@@ -42,6 +44,12 @@ export namespace SeedingAttestation {
      *   display name: 'AttestationId'
      */
     readonly attestationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +89,33 @@ export namespace SeedingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedDensityPerM2'
+     *   display name: 'OperationTimestamp'
      */
-    readonly seedDensityPerM2: $PropType['double'] | undefined;
+    readonly operationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedingDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly seedingDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeedingDensity'
+     */
+    readonly seedingDensity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeedVariety'
+     */
+    readonly seedVariety: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +128,6 @@ export namespace SeedingAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViabilityScore'
-     */
-    readonly viabilityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface SeedingAttestation extends $ObjectTypeDefinition {
     strictProps: SeedingAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeedingAttestation';
-    description: 'A verified record of a precision-seeding operation within a field cell, attesting to seed density, timing, and viability.';
+    description: 'A governed attestation record documenting a precision seeding operation within a field cell.';
     displayName: 'Seeding Attestation';
     icon: {
       type: 'blueprint';
@@ -153,10 +167,10 @@ export interface SeedingAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fieldCell: $ObjectMetadata.Link<FieldCell, false>;
@@ -171,6 +185,12 @@ export interface SeedingAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestationId'
        */
       attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +230,33 @@ export interface SeedingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedDensityPerM2'
+       *   display name: 'OperationTimestamp'
        */
-      seedDensityPerM2: $PropertyDef<'double', 'nullable', 'single'>;
+      operationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedingDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      seedingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeedingDensity'
+       */
+      seedingDensity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeedVariety'
+       */
+      seedVariety: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +269,6 @@ export interface SeedingAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViabilityScore'
-       */
-      viabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SeedingAttestation';
     status: 'ACTIVE';

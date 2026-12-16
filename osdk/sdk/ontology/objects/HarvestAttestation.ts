@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FieldCell } from './FieldCell.js';
+import type { LabourLiberationGate } from './LabourLiberationGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,40 @@ import type {
 
 export namespace HarvestAttestation {
   export type PropertyKeys =
+    | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harvestDate'
-    | 'harvestId'
-    | 'isVerified'
-    | 'qualityGrade'
-    | 'storageLocation'
+    | 'grainQualityGrade'
+    | 'harvestTimestamp'
+    | 'isCertified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'yieldTonsPerHectare';
+    | 'yieldTonnesPerHectare';
 
   export interface Links {
     readonly fieldCell: $SingleLinkAccessor<FieldCell>;
+    readonly labourLiberationGates: LabourLiberationGate.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestationId'
+     */
+    readonly attestationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +85,33 @@ export namespace HarvestAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'HarvestDate'
+     *   display name: 'GrainQualityGrade'
      */
-    readonly harvestDate: $PropType['timestamp'] | undefined;
+    readonly grainQualityGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestId'
+     *   display name: 'HarvestTimestamp'
      */
-    readonly harvestId: $PropType['string'] | undefined;
+    readonly harvestTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsCertified'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isCertified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityGrade'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qualityGrade: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageLocation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storageLocation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +127,9 @@ export namespace HarvestAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'YieldTonsPerHectare'
+     *   display name: 'YieldTonnesPerHectare'
      */
-    readonly yieldTonsPerHectare: $PropType['double'] | undefined;
+    readonly yieldTonnesPerHectare: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +160,7 @@ export interface HarvestAttestation extends $ObjectTypeDefinition {
     strictProps: HarvestAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HarvestAttestation';
-    description: 'A verified record of a harvest operation within a field cell, attesting to yield, quality, and post-harvest handling.';
+    description: 'A governed attestation record documenting a harvest operation and yield metrics within a field cell.';
     displayName: 'Harvest Attestation';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,31 @@ export interface HarvestAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fieldCell: $ObjectMetadata.Link<FieldCell, false>;
+      labourLiberationGates: $ObjectMetadata.Link<LabourLiberationGate, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestationId'
+       */
+      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +227,33 @@ export interface HarvestAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarvestDate'
+       *   display name: 'GrainQualityGrade'
        */
-      harvestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      grainQualityGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestId'
+       *   display name: 'HarvestTimestamp'
        */
-      harvestId: $PropertyDef<'string', 'nullable', 'single'>;
+      harvestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsCertified'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityGrade'
+       *   display name: 'OntologyVerificationState'
        */
-      qualityGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageLocation'
+       *   display name: 'RepositoryAnchorId'
        */
-      storageLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +269,9 @@ export interface HarvestAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'YieldTonsPerHectare'
+       *   display name: 'YieldTonnesPerHectare'
        */
-      yieldTonsPerHectare: $PropertyDef<'double', 'nullable', 'single'>;
+      yieldTonnesPerHectare: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.HarvestAttestation';
     status: 'ACTIVE';

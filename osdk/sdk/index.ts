@@ -13,8 +13,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   FieldCell,
+  RepositoryAnchor,
   HarvestAttestation,
   LabourLiberationGate,
+  SekaiShushuDomain,
   SeedingAttestation,
   SoilRegenerationReport,
   WeedingPassRecord,

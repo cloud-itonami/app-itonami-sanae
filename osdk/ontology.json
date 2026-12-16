@@ -4,7 +4,7 @@
       "FieldCell": {
         "objectType": {
           "displayMetadata": {
-            "description": "A bounded agricultural field cell managed by sanae robotics, representing a discrete plot for seeding, weeding, or harvest operations.",
+            "description": "A bounded agricultural field cell managed by the Sanae robotics organ, representing a discrete plot for seeding, weeding, or harvest operations.",
             "displayName": "Field Cell",
             "icon": {
               "type": "blueprint",
@@ -50,10 +50,10 @@
                 "active": {}
               }
             },
-            "cellCode": {
-              "apiName": "cellCode",
+            "cellId": {
+              "apiName": "cellId",
               "displayMetadata": {
-                "displayName": "CellCode",
+                "displayName": "CellId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -80,10 +80,10 @@
                 "active": {}
               }
             },
-            "regionName": {
-              "apiName": "regionName",
+            "cellName": {
+              "apiName": "cellName",
               "displayMetadata": {
-                "displayName": "RegionName",
+                "displayName": "CellName",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -218,8 +218,99 @@
                 "active": {}
               }
             },
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
+              "displayMetadata": {
+                "displayName": "RepositoryAnchorId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
+              "displayMetadata": {
+                "displayName": "CanonicalTargetId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
+              "displayMetadata": {
+                "displayName": "OntologyVerificationState",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -246,10 +337,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -276,10 +369,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -302,10 +397,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -332,7 +429,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -397,22 +495,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -434,13 +532,13 @@
                     "type": "column",
                     "column": "entityId"
                   },
-                  "cellCode": {
+                  "cellId": {
                     "type": "column",
-                    "column": "cellCode"
+                    "column": "cellId"
                   },
-                  "regionName": {
+                  "cellName": {
                     "type": "column",
-                    "column": "regionName"
+                    "column": "cellName"
                   },
                   "areaHectares": {
                     "type": "column",
@@ -457,6 +555,18 @@
                   "lastUpdated": {
                     "type": "column",
                     "column": "lastUpdated"
+                  },
+                  "repositoryAnchorId": {
+                    "type": "column",
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -503,7 +613,7 @@
       "SeedingAttestation": {
         "objectType": {
           "displayMetadata": {
-            "description": "A verified record of a precision-seeding operation within a field cell, attesting to seed density, timing, and viability.",
+            "description": "A governed attestation record documenting a precision seeding operation within a field cell.",
             "displayName": "Seeding Attestation",
             "icon": {
               "type": "blueprint",
@@ -579,10 +689,40 @@
                 "active": {}
               }
             },
-            "seedDensityPerM2": {
-              "apiName": "seedDensityPerM2",
+            "seedVariety": {
+              "apiName": "seedVariety",
               "displayMetadata": {
-                "displayName": "SeedDensityPerM2",
+                "displayName": "SeedVariety",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "seedingDensity": {
+              "apiName": "seedingDensity",
+              "displayMetadata": {
+                "displayName": "SeedingDensity",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -605,42 +745,16 @@
                 "active": {}
               }
             },
-            "seedingDate": {
-              "apiName": "seedingDate",
+            "operationTimestamp": {
+              "apiName": "operationTimestamp",
               "displayMetadata": {
-                "displayName": "SeedingDate",
+                "displayName": "OperationTimestamp",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
                 "type": "timestamp",
                 "timestamp": {}
-              },
-              "typeClasses": [
-                {
-                  "kind": "render_hint",
-                  "name": "SELECTABLE"
-                },
-                {
-                  "kind": "render_hint",
-                  "name": "SORTABLE"
-                }
-              ],
-              "status": {
-                "type": "active",
-                "active": {}
-              }
-            },
-            "viabilityScore": {
-              "apiName": "viabilityScore",
-              "displayMetadata": {
-                "displayName": "ViabilityScore",
-                "visibility": "NORMAL"
-              },
-              "indexedForSearch": true,
-              "type": {
-                "type": "double",
-                "double": {}
               },
               "typeClasses": [
                 {
@@ -683,10 +797,70 @@
                 "active": {}
               }
             },
-            "operatorId": {
-              "apiName": "operatorId",
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
               "displayMetadata": {
-                "displayName": "OperatorId",
+                "displayName": "RepositoryAnchorId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
+              "displayMetadata": {
+                "displayName": "CanonicalTargetId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
+              "displayMetadata": {
+                "displayName": "OntologyVerificationState",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -715,6 +889,7 @@
             },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -741,10 +916,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -771,10 +948,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -797,10 +976,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -827,7 +1008,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -892,22 +1074,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -933,25 +1115,33 @@
                     "type": "column",
                     "column": "attestationId"
                   },
-                  "seedDensityPerM2": {
+                  "seedVariety": {
                     "type": "column",
-                    "column": "seedDensityPerM2"
+                    "column": "seedVariety"
                   },
-                  "seedingDate": {
+                  "seedingDensity": {
                     "type": "column",
-                    "column": "seedingDate"
+                    "column": "seedingDensity"
                   },
-                  "viabilityScore": {
+                  "operationTimestamp": {
                     "type": "column",
-                    "column": "viabilityScore"
+                    "column": "operationTimestamp"
                   },
                   "isVerified": {
                     "type": "column",
                     "column": "isVerified"
                   },
-                  "operatorId": {
+                  "repositoryAnchorId": {
                     "type": "column",
-                    "column": "operatorId"
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -998,7 +1188,7 @@
       "WeedingPassRecord": {
         "objectType": {
           "displayMetadata": {
-            "description": "A record of a herbicide-free weeding pass within a field cell, documenting coverage, method, and labour-liberation metrics.",
+            "description": "A record of a herbicide-free weeding pass executed by the Sanae autonomous weeding cell.",
             "displayName": "Weeding Pass Record",
             "icon": {
               "type": "blueprint",
@@ -1074,36 +1264,10 @@
                 "active": {}
               }
             },
-            "coveragePercent": {
-              "apiName": "coveragePercent",
+            "passTimestamp": {
+              "apiName": "passTimestamp",
               "displayMetadata": {
-                "displayName": "CoveragePercent",
-                "visibility": "NORMAL"
-              },
-              "indexedForSearch": true,
-              "type": {
-                "type": "double",
-                "double": {}
-              },
-              "typeClasses": [
-                {
-                  "kind": "render_hint",
-                  "name": "SELECTABLE"
-                },
-                {
-                  "kind": "render_hint",
-                  "name": "SORTABLE"
-                }
-              ],
-              "status": {
-                "type": "active",
-                "active": {}
-              }
-            },
-            "passDate": {
-              "apiName": "passDate",
-              "displayMetadata": {
-                "displayName": "PassDate",
+                "displayName": "PassTimestamp",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1126,10 +1290,114 @@
                 "active": {}
               }
             },
-            "methodCode": {
-              "apiName": "methodCode",
+            "areaCoveredHectares": {
+              "apiName": "areaCoveredHectares",
               "displayMetadata": {
-                "displayName": "MethodCode",
+                "displayName": "AreaCoveredHectares",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "weedDensityBefore": {
+              "apiName": "weedDensityBefore",
+              "displayMetadata": {
+                "displayName": "WeedDensityBefore",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "weedDensityAfter": {
+              "apiName": "weedDensityAfter",
+              "displayMetadata": {
+                "displayName": "WeedDensityAfter",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "isCompleted": {
+              "apiName": "isCompleted",
+              "displayMetadata": {
+                "displayName": "IsCompleted",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
+              "displayMetadata": {
+                "displayName": "RepositoryAnchorId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1156,16 +1424,20 @@
                 "active": {}
               }
             },
-            "labourHoursSaved": {
-              "apiName": "labourHoursSaved",
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
               "displayMetadata": {
-                "displayName": "LabourHoursSaved",
+                "displayName": "CanonicalTargetId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "double",
-                "double": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -1182,16 +1454,20 @@
                 "active": {}
               }
             },
-            "isComplete": {
-              "apiName": "isComplete",
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
               "displayMetadata": {
-                "displayName": "IsComplete",
+                "displayName": "OntologyVerificationState",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "boolean",
-                "boolean": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -1210,6 +1486,7 @@
             },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -1236,10 +1513,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -1266,10 +1545,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -1292,10 +1573,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -1322,7 +1605,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -1387,22 +1671,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -1428,25 +1712,37 @@
                     "type": "column",
                     "column": "passId"
                   },
-                  "coveragePercent": {
+                  "passTimestamp": {
                     "type": "column",
-                    "column": "coveragePercent"
+                    "column": "passTimestamp"
                   },
-                  "passDate": {
+                  "areaCoveredHectares": {
                     "type": "column",
-                    "column": "passDate"
+                    "column": "areaCoveredHectares"
                   },
-                  "methodCode": {
+                  "weedDensityBefore": {
                     "type": "column",
-                    "column": "methodCode"
+                    "column": "weedDensityBefore"
                   },
-                  "labourHoursSaved": {
+                  "weedDensityAfter": {
                     "type": "column",
-                    "column": "labourHoursSaved"
+                    "column": "weedDensityAfter"
                   },
-                  "isComplete": {
+                  "isCompleted": {
                     "type": "column",
-                    "column": "isComplete"
+                    "column": "isCompleted"
+                  },
+                  "repositoryAnchorId": {
+                    "type": "column",
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -1493,7 +1789,7 @@
       "HarvestAttestation": {
         "objectType": {
           "displayMetadata": {
-            "description": "A verified record of a harvest operation within a field cell, attesting to yield, quality, and post-harvest handling.",
+            "description": "A governed attestation record documenting a harvest operation and yield metrics within a field cell.",
             "displayName": "Harvest Attestation",
             "icon": {
               "type": "blueprint",
@@ -1539,10 +1835,10 @@
                 "active": {}
               }
             },
-            "harvestId": {
-              "apiName": "harvestId",
+            "attestationId": {
+              "apiName": "attestationId",
               "displayMetadata": {
-                "displayName": "HarvestId",
+                "displayName": "AttestationId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1569,10 +1865,10 @@
                 "active": {}
               }
             },
-            "yieldTonsPerHectare": {
-              "apiName": "yieldTonsPerHectare",
+            "yieldTonnesPerHectare": {
+              "apiName": "yieldTonnesPerHectare",
               "displayMetadata": {
-                "displayName": "YieldTonsPerHectare",
+                "displayName": "YieldTonnesPerHectare",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1595,10 +1891,10 @@
                 "active": {}
               }
             },
-            "harvestDate": {
-              "apiName": "harvestDate",
+            "harvestTimestamp": {
+              "apiName": "harvestTimestamp",
               "displayMetadata": {
-                "displayName": "HarvestDate",
+                "displayName": "HarvestTimestamp",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1621,10 +1917,36 @@
                 "active": {}
               }
             },
-            "qualityGrade": {
-              "apiName": "qualityGrade",
+            "isCertified": {
+              "apiName": "isCertified",
               "displayMetadata": {
-                "displayName": "QualityGrade",
+                "displayName": "IsCertified",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "grainQualityGrade": {
+              "apiName": "grainQualityGrade",
+              "displayMetadata": {
+                "displayName": "GrainQualityGrade",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1651,16 +1973,20 @@
                 "active": {}
               }
             },
-            "isVerified": {
-              "apiName": "isVerified",
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
               "displayMetadata": {
-                "displayName": "IsVerified",
+                "displayName": "RepositoryAnchorId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "boolean",
-                "boolean": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -1677,10 +2003,40 @@
                 "active": {}
               }
             },
-            "storageLocation": {
-              "apiName": "storageLocation",
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
               "displayMetadata": {
-                "displayName": "StorageLocation",
+                "displayName": "CanonicalTargetId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
+              "displayMetadata": {
+                "displayName": "OntologyVerificationState",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -1709,6 +2065,7 @@
             },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -1735,10 +2092,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -1765,10 +2124,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -1791,10 +2152,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -1821,7 +2184,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -1886,22 +2250,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -1923,29 +2287,37 @@
                     "type": "column",
                     "column": "entityId"
                   },
-                  "harvestId": {
+                  "attestationId": {
                     "type": "column",
-                    "column": "harvestId"
+                    "column": "attestationId"
                   },
-                  "yieldTonsPerHectare": {
+                  "yieldTonnesPerHectare": {
                     "type": "column",
-                    "column": "yieldTonsPerHectare"
+                    "column": "yieldTonnesPerHectare"
                   },
-                  "harvestDate": {
+                  "harvestTimestamp": {
                     "type": "column",
-                    "column": "harvestDate"
+                    "column": "harvestTimestamp"
                   },
-                  "qualityGrade": {
+                  "isCertified": {
                     "type": "column",
-                    "column": "qualityGrade"
+                    "column": "isCertified"
                   },
-                  "isVerified": {
+                  "grainQualityGrade": {
                     "type": "column",
-                    "column": "isVerified"
+                    "column": "grainQualityGrade"
                   },
-                  "storageLocation": {
+                  "repositoryAnchorId": {
                     "type": "column",
-                    "column": "storageLocation"
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -1992,7 +2364,7 @@
       "SoilRegenerationReport": {
         "objectType": {
           "displayMetadata": {
-            "description": "An audit report on soil health regeneration within a field cell, tracking nutrient recovery, microbial activity, and erosion metrics.",
+            "description": "An audit report documenting soil health metrics and regeneration outcomes for a field cell.",
             "displayName": "Soil Regeneration Report",
             "icon": {
               "type": "blueprint",
@@ -2068,10 +2440,10 @@
                 "active": {}
               }
             },
-            "nutrientRecoveryIndex": {
-              "apiName": "nutrientRecoveryIndex",
+            "phLevel": {
+              "apiName": "phLevel",
               "displayMetadata": {
-                "displayName": "NutrientRecoveryIndex",
+                "displayName": "PhLevel",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -2094,10 +2466,62 @@
                 "active": {}
               }
             },
-            "reportDate": {
-              "apiName": "reportDate",
+            "organicMatterPercent": {
+              "apiName": "organicMatterPercent",
               "displayMetadata": {
-                "displayName": "ReportDate",
+                "displayName": "OrganicMatterPercent",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "nutrientIndex": {
+              "apiName": "nutrientIndex",
+              "displayMetadata": {
+                "displayName": "NutrientIndex",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "integer",
+                "integer": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "reportTimestamp": {
+              "apiName": "reportTimestamp",
+              "displayMetadata": {
+                "displayName": "ReportTimestamp",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -2120,16 +2544,16 @@
                 "active": {}
               }
             },
-            "microbialActivityScore": {
-              "apiName": "microbialActivityScore",
+            "isRegenerationConfirmed": {
+              "apiName": "isRegenerationConfirmed",
               "displayMetadata": {
-                "displayName": "MicrobialActivityScore",
+                "displayName": "IsRegenerationConfirmed",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "double",
-                "double": {}
+                "type": "boolean",
+                "boolean": {}
               },
               "typeClasses": [
                 {
@@ -2146,10 +2570,10 @@
                 "active": {}
               }
             },
-            "erosionRiskLevel": {
-              "apiName": "erosionRiskLevel",
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
               "displayMetadata": {
-                "displayName": "ErosionRiskLevel",
+                "displayName": "RepositoryAnchorId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -2176,16 +2600,50 @@
                 "active": {}
               }
             },
-            "isAuditComplete": {
-              "apiName": "isAuditComplete",
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
               "displayMetadata": {
-                "displayName": "IsAuditComplete",
+                "displayName": "CanonicalTargetId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "boolean",
-                "boolean": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
+              "displayMetadata": {
+                "displayName": "OntologyVerificationState",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -2204,6 +2662,7 @@
             },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -2230,10 +2689,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -2260,10 +2721,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -2286,10 +2749,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -2316,7 +2781,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -2381,22 +2847,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -2422,25 +2888,37 @@
                     "type": "column",
                     "column": "reportId"
                   },
-                  "nutrientRecoveryIndex": {
+                  "phLevel": {
                     "type": "column",
-                    "column": "nutrientRecoveryIndex"
+                    "column": "phLevel"
                   },
-                  "reportDate": {
+                  "organicMatterPercent": {
                     "type": "column",
-                    "column": "reportDate"
+                    "column": "organicMatterPercent"
                   },
-                  "microbialActivityScore": {
+                  "nutrientIndex": {
                     "type": "column",
-                    "column": "microbialActivityScore"
+                    "column": "nutrientIndex"
                   },
-                  "erosionRiskLevel": {
+                  "reportTimestamp": {
                     "type": "column",
-                    "column": "erosionRiskLevel"
+                    "column": "reportTimestamp"
                   },
-                  "isAuditComplete": {
+                  "isRegenerationConfirmed": {
                     "type": "column",
-                    "column": "isAuditComplete"
+                    "column": "isRegenerationConfirmed"
+                  },
+                  "repositoryAnchorId": {
+                    "type": "column",
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -2487,7 +2965,7 @@
       "LabourLiberationGate": {
         "objectType": {
           "displayMetadata": {
-            "description": "A governance gate that must be satisfied before sanae can deploy live robotic actuation, ensuring displacement-dividend coupling and human oversight.",
+            "description": "A governance gate controlling displacement-dividend coupling for agricultural labour liberation decisions.",
             "displayName": "Labour Liberation Gate",
             "icon": {
               "type": "blueprint",
@@ -2563,10 +3041,10 @@
                 "active": {}
               }
             },
-            "gateType": {
-              "apiName": "gateType",
+            "gateStatus": {
+              "apiName": "gateStatus",
               "displayMetadata": {
-                "displayName": "GateType",
+                "displayName": "GateStatus",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -2593,16 +3071,16 @@
                 "active": {}
               }
             },
-            "isSatisfied": {
-              "apiName": "isSatisfied",
+            "labourHoursFreed": {
+              "apiName": "labourHoursFreed",
               "displayMetadata": {
-                "displayName": "IsSatisfied",
+                "displayName": "LabourHoursFreed",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "boolean",
-                "boolean": {}
+                "type": "integer",
+                "integer": {}
               },
               "typeClasses": [
                 {
@@ -2619,10 +3097,36 @@
                 "active": {}
               }
             },
-            "satisfiedDate": {
-              "apiName": "satisfiedDate",
+            "dividendCouplingRatio": {
+              "apiName": "dividendCouplingRatio",
               "displayMetadata": {
-                "displayName": "SatisfiedDate",
+                "displayName": "DividendCouplingRatio",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "approvalTimestamp": {
+              "apiName": "approvalTimestamp",
+              "displayMetadata": {
+                "displayName": "ApprovalTimestamp",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
@@ -2645,16 +3149,16 @@
                 "active": {}
               }
             },
-            "requiredApprovals": {
-              "apiName": "requiredApprovals",
+            "isApproved": {
+              "apiName": "isApproved",
               "displayMetadata": {
-                "displayName": "RequiredApprovals",
+                "displayName": "IsApproved",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "integer",
-                "integer": {}
+                "type": "boolean",
+                "boolean": {}
               },
               "typeClasses": [
                 {
@@ -2671,16 +3175,80 @@
                 "active": {}
               }
             },
-            "currentApprovals": {
-              "apiName": "currentApprovals",
+            "repositoryAnchorId": {
+              "apiName": "repositoryAnchorId",
               "displayMetadata": {
-                "displayName": "CurrentApprovals",
+                "displayName": "RepositoryAnchorId",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "integer",
-                "integer": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "canonicalTargetId": {
+              "apiName": "canonicalTargetId",
+              "displayMetadata": {
+                "displayName": "CanonicalTargetId",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "ontologyVerificationState": {
+              "apiName": "ontologyVerificationState",
+              "displayMetadata": {
+                "displayName": "OntologyVerificationState",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -2699,6 +3267,7 @@
             },
             "validationDigest": {
               "apiName": "validationDigest",
+              "sharedPropertyTypeApiName": "gov.validationDigest",
               "displayMetadata": {
                 "displayName": "ValidationDigest",
                 "visibility": "NORMAL"
@@ -2725,10 +3294,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.validationDigest"
             },
             "executionMode": {
               "apiName": "executionMode",
+              "sharedPropertyTypeApiName": "gov.executionMode",
               "displayMetadata": {
                 "displayName": "ExecutionMode",
                 "visibility": "NORMAL"
@@ -2755,10 +3326,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.executionMode"
             },
             "egressPermitted": {
               "apiName": "egressPermitted",
+              "sharedPropertyTypeApiName": "gov.egressPermitted",
               "displayMetadata": {
                 "displayName": "EgressPermitted",
                 "visibility": "NORMAL"
@@ -2781,10 +3354,12 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.egressPermitted"
             },
             "governanceStatus": {
               "apiName": "governanceStatus",
+              "sharedPropertyTypeApiName": "gov.governanceStatus",
               "displayMetadata": {
                 "displayName": "GovernanceStatus",
                 "visibility": "NORMAL"
@@ -2811,7 +3386,8 @@
               "status": {
                 "type": "active",
                 "active": {}
-              }
+              },
+              "sharedPropertyTypeRid": "gov.governanceStatus"
             },
             "createdAt": {
               "apiName": "createdAt",
@@ -2876,22 +3452,22 @@
           "implementsInterfaces2": [
             {
               "actionTypes": {},
-              "interfaceTypeApiName": "DomainGovernedArtifact",
+              "interfaceTypeApiName": "gov.DomainGovernedArtifact",
               "linksV2": {},
               "propertiesV2": {
-                "validationDigest": {
+                "gov.validationDigest": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "validationDigest"
                 },
-                "executionMode": {
+                "gov.executionMode": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "executionMode"
                 },
-                "egressPermitted": {
+                "gov.egressPermitted": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "egressPermitted"
                 },
-                "governanceStatus": {
+                "gov.governanceStatus": {
                   "type": "propertyTypeRid",
                   "propertyTypeRid": "governanceStatus"
                 }
@@ -2917,25 +3493,37 @@
                     "type": "column",
                     "column": "gateId"
                   },
-                  "gateType": {
+                  "gateStatus": {
                     "type": "column",
-                    "column": "gateType"
+                    "column": "gateStatus"
                   },
-                  "isSatisfied": {
+                  "labourHoursFreed": {
                     "type": "column",
-                    "column": "isSatisfied"
+                    "column": "labourHoursFreed"
                   },
-                  "satisfiedDate": {
+                  "dividendCouplingRatio": {
                     "type": "column",
-                    "column": "satisfiedDate"
+                    "column": "dividendCouplingRatio"
                   },
-                  "requiredApprovals": {
+                  "approvalTimestamp": {
                     "type": "column",
-                    "column": "requiredApprovals"
+                    "column": "approvalTimestamp"
                   },
-                  "currentApprovals": {
+                  "isApproved": {
                     "type": "column",
-                    "column": "currentApprovals"
+                    "column": "isApproved"
+                  },
+                  "repositoryAnchorId": {
+                    "type": "column",
+                    "column": "repositoryAnchorId"
+                  },
+                  "canonicalTargetId": {
+                    "type": "column",
+                    "column": "canonicalTargetId"
+                  },
+                  "ontologyVerificationState": {
+                    "type": "column",
+                    "column": "ontologyVerificationState"
                   },
                   "validationDigest": {
                     "type": "column",
@@ -2980,408 +3568,8 @@
         }
       }
     },
-    "sharedPropertyTypes": {
-      "validationDigest": {
-        "sharedPropertyType": {
-          "apiName": "validationDigest",
-          "displayMetadata": {
-            "displayName": "Validation Digest",
-            "visibility": "NORMAL",
-            "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
-          },
-          "type": {
-            "type": "string",
-            "string": {
-              "isLongText": false,
-              "supportsEfficientLeadingWildcard": false,
-              "supportsExactMatching": true
-            }
-          },
-          "aliases": [],
-          "indexedForSearch": true,
-          "typeClasses": [
-            {
-              "kind": "render_hint",
-              "name": "SELECTABLE"
-            },
-            {
-              "kind": "render_hint",
-              "name": "SORTABLE"
-            }
-          ]
-        }
-      },
-      "executionMode": {
-        "sharedPropertyType": {
-          "apiName": "executionMode",
-          "displayMetadata": {
-            "displayName": "Execution Mode",
-            "visibility": "NORMAL",
-            "description": "Palantir OSDK governed execution mode."
-          },
-          "type": {
-            "type": "string",
-            "string": {
-              "isLongText": false,
-              "supportsEfficientLeadingWildcard": false,
-              "supportsExactMatching": true
-            }
-          },
-          "aliases": [],
-          "indexedForSearch": true,
-          "typeClasses": [
-            {
-              "kind": "render_hint",
-              "name": "SELECTABLE"
-            },
-            {
-              "kind": "render_hint",
-              "name": "SORTABLE"
-            }
-          ]
-        }
-      },
-      "egressPermitted": {
-        "sharedPropertyType": {
-          "apiName": "egressPermitted",
-          "displayMetadata": {
-            "displayName": "Egress Permitted",
-            "visibility": "NORMAL",
-            "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
-          },
-          "type": {
-            "type": "boolean",
-            "boolean": {}
-          },
-          "aliases": [],
-          "indexedForSearch": true,
-          "typeClasses": [
-            {
-              "kind": "render_hint",
-              "name": "SELECTABLE"
-            },
-            {
-              "kind": "render_hint",
-              "name": "SORTABLE"
-            }
-          ]
-        }
-      },
-      "governanceStatus": {
-        "sharedPropertyType": {
-          "apiName": "governanceStatus",
-          "displayMetadata": {
-            "displayName": "Governance Status",
-            "visibility": "NORMAL",
-            "description": "Fail-closed OSDK governance state."
-          },
-          "type": {
-            "type": "string",
-            "string": {
-              "isLongText": false,
-              "supportsEfficientLeadingWildcard": false,
-              "supportsExactMatching": true
-            }
-          },
-          "aliases": [],
-          "indexedForSearch": true,
-          "typeClasses": [
-            {
-              "kind": "render_hint",
-              "name": "SELECTABLE"
-            },
-            {
-              "kind": "render_hint",
-              "name": "SORTABLE"
-            }
-          ]
-        }
-      }
-    },
-    "interfaceTypes": {
-      "DomainGovernedArtifact": {
-        "interfaceType": {
-          "apiName": "DomainGovernedArtifact",
-          "displayMetadata": {
-            "displayName": "DomainGovernedArtifact",
-            "description": "Common governed interface for cloud-itonami/app-itonami-sanae under ADR-2608130100 and ADR-0093.",
-            "icon": {
-              "type": "blueprint",
-              "blueprint": {
-                "color": "#4C90F0",
-                "locator": "layout-hierarchy"
-              }
-            }
-          },
-          "extendsInterfaces": [],
-          "links": [],
-          "actionTypeConstraints": [],
-          "status": {
-            "type": "active",
-            "active": {}
-          },
-          "propertiesV2": {
-            "validationDigest": {
-              "required": true,
-              "sharedPropertyType": {
-                "apiName": "validationDigest",
-                "displayMetadata": {
-                  "displayName": "Validation Digest",
-                  "visibility": "NORMAL",
-                  "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
-                },
-                "type": {
-                  "type": "string",
-                  "string": {
-                    "isLongText": false,
-                    "supportsEfficientLeadingWildcard": false,
-                    "supportsExactMatching": true
-                  }
-                },
-                "aliases": [],
-                "indexedForSearch": true,
-                "typeClasses": [
-                  {
-                    "kind": "render_hint",
-                    "name": "SELECTABLE"
-                  },
-                  {
-                    "kind": "render_hint",
-                    "name": "SORTABLE"
-                  }
-                ]
-              }
-            },
-            "executionMode": {
-              "required": true,
-              "sharedPropertyType": {
-                "apiName": "executionMode",
-                "displayMetadata": {
-                  "displayName": "Execution Mode",
-                  "visibility": "NORMAL",
-                  "description": "Palantir OSDK governed execution mode."
-                },
-                "type": {
-                  "type": "string",
-                  "string": {
-                    "isLongText": false,
-                    "supportsEfficientLeadingWildcard": false,
-                    "supportsExactMatching": true
-                  }
-                },
-                "aliases": [],
-                "indexedForSearch": true,
-                "typeClasses": [
-                  {
-                    "kind": "render_hint",
-                    "name": "SELECTABLE"
-                  },
-                  {
-                    "kind": "render_hint",
-                    "name": "SORTABLE"
-                  }
-                ]
-              }
-            },
-            "egressPermitted": {
-              "required": true,
-              "sharedPropertyType": {
-                "apiName": "egressPermitted",
-                "displayMetadata": {
-                  "displayName": "Egress Permitted",
-                  "visibility": "NORMAL",
-                  "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
-                },
-                "type": {
-                  "type": "boolean",
-                  "boolean": {}
-                },
-                "aliases": [],
-                "indexedForSearch": true,
-                "typeClasses": [
-                  {
-                    "kind": "render_hint",
-                    "name": "SELECTABLE"
-                  },
-                  {
-                    "kind": "render_hint",
-                    "name": "SORTABLE"
-                  }
-                ]
-              }
-            },
-            "governanceStatus": {
-              "required": true,
-              "sharedPropertyType": {
-                "apiName": "governanceStatus",
-                "displayMetadata": {
-                  "displayName": "Governance Status",
-                  "visibility": "NORMAL",
-                  "description": "Fail-closed OSDK governance state."
-                },
-                "type": {
-                  "type": "string",
-                  "string": {
-                    "isLongText": false,
-                    "supportsEfficientLeadingWildcard": false,
-                    "supportsExactMatching": true
-                  }
-                },
-                "aliases": [],
-                "indexedForSearch": true,
-                "typeClasses": [
-                  {
-                    "kind": "render_hint",
-                    "name": "SELECTABLE"
-                  },
-                  {
-                    "kind": "render_hint",
-                    "name": "SORTABLE"
-                  }
-                ]
-              }
-            }
-          },
-          "propertiesV3": {
-            "validationDigest": {
-              "type": "sharedPropertyBasedPropertyType",
-              "sharedPropertyBasedPropertyType": {
-                "requireImplementation": true,
-                "sharedPropertyType": {
-                  "apiName": "validationDigest",
-                  "displayMetadata": {
-                    "displayName": "Validation Digest",
-                    "visibility": "NORMAL",
-                    "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
-                  },
-                  "type": {
-                    "type": "string",
-                    "string": {
-                      "isLongText": false,
-                      "supportsEfficientLeadingWildcard": false,
-                      "supportsExactMatching": true
-                    }
-                  },
-                  "aliases": [],
-                  "indexedForSearch": true,
-                  "typeClasses": [
-                    {
-                      "kind": "render_hint",
-                      "name": "SELECTABLE"
-                    },
-                    {
-                      "kind": "render_hint",
-                      "name": "SORTABLE"
-                    }
-                  ]
-                }
-              }
-            },
-            "executionMode": {
-              "type": "sharedPropertyBasedPropertyType",
-              "sharedPropertyBasedPropertyType": {
-                "requireImplementation": true,
-                "sharedPropertyType": {
-                  "apiName": "executionMode",
-                  "displayMetadata": {
-                    "displayName": "Execution Mode",
-                    "visibility": "NORMAL",
-                    "description": "Palantir OSDK governed execution mode."
-                  },
-                  "type": {
-                    "type": "string",
-                    "string": {
-                      "isLongText": false,
-                      "supportsEfficientLeadingWildcard": false,
-                      "supportsExactMatching": true
-                    }
-                  },
-                  "aliases": [],
-                  "indexedForSearch": true,
-                  "typeClasses": [
-                    {
-                      "kind": "render_hint",
-                      "name": "SELECTABLE"
-                    },
-                    {
-                      "kind": "render_hint",
-                      "name": "SORTABLE"
-                    }
-                  ]
-                }
-              }
-            },
-            "egressPermitted": {
-              "type": "sharedPropertyBasedPropertyType",
-              "sharedPropertyBasedPropertyType": {
-                "requireImplementation": true,
-                "sharedPropertyType": {
-                  "apiName": "egressPermitted",
-                  "displayMetadata": {
-                    "displayName": "Egress Permitted",
-                    "visibility": "NORMAL",
-                    "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
-                  },
-                  "type": {
-                    "type": "boolean",
-                    "boolean": {}
-                  },
-                  "aliases": [],
-                  "indexedForSearch": true,
-                  "typeClasses": [
-                    {
-                      "kind": "render_hint",
-                      "name": "SELECTABLE"
-                    },
-                    {
-                      "kind": "render_hint",
-                      "name": "SORTABLE"
-                    }
-                  ]
-                }
-              }
-            },
-            "governanceStatus": {
-              "type": "sharedPropertyBasedPropertyType",
-              "sharedPropertyBasedPropertyType": {
-                "requireImplementation": true,
-                "sharedPropertyType": {
-                  "apiName": "governanceStatus",
-                  "displayMetadata": {
-                    "displayName": "Governance Status",
-                    "visibility": "NORMAL",
-                    "description": "Fail-closed OSDK governance state."
-                  },
-                  "type": {
-                    "type": "string",
-                    "string": {
-                      "isLongText": false,
-                      "supportsEfficientLeadingWildcard": false,
-                      "supportsExactMatching": true
-                    }
-                  },
-                  "aliases": [],
-                  "indexedForSearch": true,
-                  "typeClasses": [
-                    {
-                      "kind": "render_hint",
-                      "name": "SELECTABLE"
-                    },
-                    {
-                      "kind": "render_hint",
-                      "name": "SORTABLE"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "searchable": true,
-          "properties": [],
-          "extendsInterfacesMetadata": []
-        }
-      }
-    },
+    "sharedPropertyTypes": {},
+    "interfaceTypes": {},
     "linkTypes": {
       "cell-has-seeding-attestation": {
         "linkType": {
@@ -3456,10 +3644,10 @@
               "objectTypeRidManySide": "WeedingPassRecord",
               "objectTypeRidOneSide": "FieldCell",
               "oneToManyLinkMetadata": {
-                "apiName": "weedingPasses",
+                "apiName": "weedingPassRecords",
                 "displayMetadata": {
-                  "displayName": "weedingPasses",
-                  "pluralDisplayName": "weedingPasses",
+                  "displayName": "weedingPassRecords",
+                  "pluralDisplayName": "weedingPassRecords",
                   "visibility": "NORMAL",
                   "groupDisplayName": ""
                 },
@@ -3599,24 +3787,24 @@
           "arePatchesEnabled": false
         }
       },
-      "cell-gated-by-labour-liberation": {
+      "harvest-attestation-gates-labour-liberation": {
         "linkType": {
           "definition": {
             "type": "oneToMany",
             "oneToMany": {
               "cardinalityHint": "ONE_TO_MANY",
               "manyToOneLinkMetadata": {
-                "apiName": "fieldCell",
+                "apiName": "harvestAttestation",
                 "displayMetadata": {
-                  "displayName": "fieldCell",
-                  "pluralDisplayName": "fieldCell",
+                  "displayName": "harvestAttestation",
+                  "pluralDisplayName": "harvestAttestation",
                   "visibility": "NORMAL",
                   "groupDisplayName": ""
                 },
                 "typeClasses": []
               },
               "objectTypeRidManySide": "LabourLiberationGate",
-              "objectTypeRidOneSide": "FieldCell",
+              "objectTypeRidOneSide": "HarvestAttestation",
               "oneToManyLinkMetadata": {
                 "apiName": "labourLiberationGates",
                 "displayMetadata": {
@@ -3631,7 +3819,7 @@
                 {
                   "from": {
                     "apiName": "entityId",
-                    "object": "FieldCell"
+                    "object": "HarvestAttestation"
                   },
                   "to": {
                     "apiName": "entityId",
@@ -3641,7 +3829,115 @@
               ]
             }
           },
-          "id": "cell-gated-by-labour-liberation",
+          "id": "harvest-attestation-gates-labour-liberation",
+          "status": {
+            "type": "active",
+            "active": {}
+          },
+          "redacted": false
+        },
+        "datasources": [],
+        "entityMetadata": {
+          "arePatchesEnabled": false
+        }
+      },
+      "sanae-field-agriculture-robotics-to-repository-anchor": {
+        "linkType": {
+          "definition": {
+            "type": "oneToMany",
+            "oneToMany": {
+              "cardinalityHint": "ONE_TO_MANY",
+              "manyToOneLinkMetadata": {
+                "apiName": "repositoryAnchor",
+                "displayMetadata": {
+                  "displayName": "repositoryAnchor",
+                  "pluralDisplayName": "repositoryAnchor",
+                  "visibility": "NORMAL",
+                  "groupDisplayName": ""
+                },
+                "typeClasses": []
+              },
+              "objectTypeRidManySide": "FieldCell",
+              "objectTypeRidOneSide": "gov.RepositoryAnchor",
+              "oneToManyLinkMetadata": {
+                "apiName": "sanaeFieldAgricultureRoboticsGovernedRecords",
+                "displayMetadata": {
+                  "displayName": "sanaeFieldAgricultureRoboticsGovernedRecords",
+                  "pluralDisplayName": "sanaeFieldAgricultureRoboticsGovernedRecords",
+                  "visibility": "NORMAL",
+                  "groupDisplayName": ""
+                },
+                "typeClasses": []
+              },
+              "oneSidePrimaryKeyToManySidePropertyMapping": [
+                {
+                  "from": {
+                    "apiName": "repoId",
+                    "object": "gov.RepositoryAnchor"
+                  },
+                  "to": {
+                    "apiName": "repositoryAnchorId",
+                    "object": "FieldCell"
+                  }
+                }
+              ]
+            }
+          },
+          "id": "sanae-field-agriculture-robotics-to-repository-anchor",
+          "status": {
+            "type": "active",
+            "active": {}
+          },
+          "redacted": false
+        },
+        "datasources": [],
+        "entityMetadata": {
+          "arePatchesEnabled": false
+        }
+      },
+      "sanae-field-agriculture-robotics-to-canonical-parent": {
+        "linkType": {
+          "definition": {
+            "type": "oneToMany",
+            "oneToMany": {
+              "cardinalityHint": "ONE_TO_MANY",
+              "manyToOneLinkMetadata": {
+                "apiName": "canonicalDomain",
+                "displayMetadata": {
+                  "displayName": "canonicalDomain",
+                  "pluralDisplayName": "canonicalDomain",
+                  "visibility": "NORMAL",
+                  "groupDisplayName": ""
+                },
+                "typeClasses": []
+              },
+              "objectTypeRidManySide": "FieldCell",
+              "objectTypeRidOneSide": "oac.SekaiShushuDomain",
+              "oneToManyLinkMetadata": {
+                "apiName": "sanaeFieldAgricultureRoboticsDomainItems",
+                "displayMetadata": {
+                  "displayName": "sanaeFieldAgricultureRoboticsDomainItems",
+                  "pluralDisplayName": "sanaeFieldAgricultureRoboticsDomainItems",
+                  "visibility": "NORMAL",
+                  "groupDisplayName": ""
+                },
+                "typeClasses": []
+              },
+              "oneSidePrimaryKeyToManySidePropertyMapping": [
+                {
+                  "from": {
+                    "apiName": "domainId",
+                    "object": "oac.SekaiShushuDomain"
+                  },
+                  "to": {
+                    "apiName": "canonicalTargetId",
+                    "object": "FieldCell"
+                  }
+                }
+              ]
+            }
+          },
+          "id": "sanae-field-agriculture-robotics-to-canonical-parent",
           "status": {
             "type": "active",
             "active": {}
@@ -3669,13 +3965,13 @@
                         "type": "parameterId",
                         "parameterId": "entityId"
                       },
-                      "cellCode": {
+                      "cellId": {
                         "type": "parameterId",
-                        "parameterId": "cellCode"
+                        "parameterId": "cellId"
                       },
-                      "regionName": {
+                      "cellName": {
                         "type": "parameterId",
-                        "parameterId": "regionName"
+                        "parameterId": "cellName"
                       },
                       "areaHectares": {
                         "type": "parameterId",
@@ -3692,6 +3988,18 @@
                       "lastUpdated": {
                         "type": "parameterId",
                         "parameterId": "lastUpdated"
+                      },
+                      "repositoryAnchorId": {
+                        "type": "parameterId",
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -3767,7 +4075,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "cellCode": {
+                "cellId": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -3795,7 +4103,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "regionName": {
+                "cellName": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -3925,6 +4233,90 @@
                         "datetime": {
                           "type": "datetime",
                           "datetime": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "repositoryAnchorId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "canonicalTargetId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
                         }
                       },
                       "required": {
@@ -4177,7 +4569,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.",
+              "description": "Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.",
               "displayName": "Register Field Cell",
               "icon": {
                 "type": "blueprint",
@@ -4192,8 +4584,8 @@
             },
             "parameterOrdering": [
               "entityId",
-              "cellCode",
-              "regionName",
+              "cellId",
+              "cellName",
               "areaHectares",
               "egressPermitted",
               "executionMode",
@@ -4203,6 +4595,9 @@
               "soilType",
               "isActive",
               "lastUpdated",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -4219,26 +4614,26 @@
                   "typeClasses": []
                 }
               },
-              "cellCode": {
-                "id": "cellCode",
+              "cellId": {
+                "id": "cellId",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "CellCode",
+                  "displayName": "CellId",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "regionName": {
-                "id": "regionName",
+              "cellName": {
+                "id": "cellName",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "RegionName",
+                  "displayName": "CellName",
                   "description": "",
                   "typeClasses": []
                 }
@@ -4287,6 +4682,42 @@
                 },
                 "displayMetadata": {
                   "displayName": "LastUpdated",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -4398,25 +4829,33 @@
                         "type": "parameterId",
                         "parameterId": "attestationId"
                       },
-                      "seedDensityPerM2": {
+                      "seedVariety": {
                         "type": "parameterId",
-                        "parameterId": "seedDensityPerM2"
+                        "parameterId": "seedVariety"
                       },
-                      "seedingDate": {
+                      "seedingDensity": {
                         "type": "parameterId",
-                        "parameterId": "seedingDate"
+                        "parameterId": "seedingDensity"
                       },
-                      "viabilityScore": {
+                      "operationTimestamp": {
                         "type": "parameterId",
-                        "parameterId": "viabilityScore"
+                        "parameterId": "operationTimestamp"
                       },
                       "isVerified": {
                         "type": "parameterId",
                         "parameterId": "isVerified"
                       },
-                      "operatorId": {
+                      "repositoryAnchorId": {
                         "type": "parameterId",
-                        "parameterId": "operatorId"
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -4520,7 +4959,35 @@
                   },
                   "conditionalOverrides": []
                 },
-                "seedDensityPerM2": {
+                "seedVariety": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "seedingDensity": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -4548,7 +5015,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "seedingDate": {
+                "operationTimestamp": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -4566,34 +5033,6 @@
                         "datetime": {
                           "type": "datetime",
                           "datetime": {}
-                        }
-                      },
-                      "required": {
-                        "type": "required",
-                        "required": {}
-                      }
-                    }
-                  },
-                  "conditionalOverrides": []
-                },
-                "viabilityScore": {
-                  "defaultValidation": {
-                    "display": {
-                      "renderHint": {
-                        "type": "numericInput",
-                        "numericInput": {}
-                      },
-                      "visibility": {
-                        "type": "editable",
-                        "editable": {}
-                      }
-                    },
-                    "validation": {
-                      "allowedValues": {
-                        "type": "range",
-                        "range": {
-                          "type": "range",
-                          "range": {}
                         }
                       },
                       "required": {
@@ -4632,7 +5071,63 @@
                   },
                   "conditionalOverrides": []
                 },
-                "operatorId": {
+                "repositoryAnchorId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "canonicalTargetId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -4902,7 +5397,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.",
+              "description": "Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.",
               "displayName": "Attest Seeding Operation",
               "icon": {
                 "type": "blueprint",
@@ -4918,16 +5413,18 @@
             "parameterOrdering": [
               "entityId",
               "attestationId",
-              "seedDensityPerM2",
-              "seedingDate",
+              "seedVariety",
+              "seedingDensity",
               "egressPermitted",
               "executionMode",
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "viabilityScore",
+              "operationTimestamp",
               "isVerified",
-              "operatorId",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -4956,38 +5453,38 @@
                   "typeClasses": []
                 }
               },
-              "seedDensityPerM2": {
-                "id": "seedDensityPerM2",
+              "seedVariety": {
+                "id": "seedVariety",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "SeedVariety",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "seedingDensity": {
+                "id": "seedingDensity",
                 "type": {
                   "type": "double",
                   "double": {}
                 },
                 "displayMetadata": {
-                  "displayName": "SeedDensityPerM2",
+                  "displayName": "SeedingDensity",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "seedingDate": {
-                "id": "seedingDate",
+              "operationTimestamp": {
+                "id": "operationTimestamp",
                 "type": {
                   "type": "timestamp",
                   "timestamp": {}
                 },
                 "displayMetadata": {
-                  "displayName": "SeedingDate",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "viabilityScore": {
-                "id": "viabilityScore",
-                "type": {
-                  "type": "double",
-                  "double": {}
-                },
-                "displayMetadata": {
-                  "displayName": "ViabilityScore",
+                  "displayName": "OperationTimestamp",
                   "description": "",
                   "typeClasses": []
                 }
@@ -5004,14 +5501,38 @@
                   "typeClasses": []
                 }
               },
-              "operatorId": {
-                "id": "operatorId",
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "OperatorId",
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -5123,25 +5644,37 @@
                         "type": "parameterId",
                         "parameterId": "passId"
                       },
-                      "coveragePercent": {
+                      "passTimestamp": {
                         "type": "parameterId",
-                        "parameterId": "coveragePercent"
+                        "parameterId": "passTimestamp"
                       },
-                      "passDate": {
+                      "areaCoveredHectares": {
                         "type": "parameterId",
-                        "parameterId": "passDate"
+                        "parameterId": "areaCoveredHectares"
                       },
-                      "methodCode": {
+                      "weedDensityBefore": {
                         "type": "parameterId",
-                        "parameterId": "methodCode"
+                        "parameterId": "weedDensityBefore"
                       },
-                      "labourHoursSaved": {
+                      "weedDensityAfter": {
                         "type": "parameterId",
-                        "parameterId": "labourHoursSaved"
+                        "parameterId": "weedDensityAfter"
                       },
-                      "isComplete": {
+                      "isCompleted": {
                         "type": "parameterId",
-                        "parameterId": "isComplete"
+                        "parameterId": "isCompleted"
+                      },
+                      "repositoryAnchorId": {
+                        "type": "parameterId",
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -5245,35 +5778,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "coveragePercent": {
-                  "defaultValidation": {
-                    "display": {
-                      "renderHint": {
-                        "type": "numericInput",
-                        "numericInput": {}
-                      },
-                      "visibility": {
-                        "type": "editable",
-                        "editable": {}
-                      }
-                    },
-                    "validation": {
-                      "allowedValues": {
-                        "type": "range",
-                        "range": {
-                          "type": "range",
-                          "range": {}
-                        }
-                      },
-                      "required": {
-                        "type": "required",
-                        "required": {}
-                      }
-                    }
-                  },
-                  "conditionalOverrides": []
-                },
-                "passDate": {
+                "passTimestamp": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5301,12 +5806,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "methodCode": {
+                "areaCoveredHectares": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "textInput",
-                        "textInput": {}
+                        "type": "numericInput",
+                        "numericInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -5315,21 +5820,21 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "text",
-                        "text": {
-                          "type": "text",
-                          "text": {}
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
                         }
                       },
                       "required": {
-                        "type": "notRequired",
-                        "notRequired": {}
+                        "type": "required",
+                        "required": {}
                       }
                     }
                   },
                   "conditionalOverrides": []
                 },
-                "labourHoursSaved": {
+                "weedDensityBefore": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5357,7 +5862,35 @@
                   },
                   "conditionalOverrides": []
                 },
-                "isComplete": {
+                "weedDensityAfter": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "isCompleted": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5375,6 +5908,90 @@
                         "boolean": {
                           "type": "boolean",
                           "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "repositoryAnchorId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "canonicalTargetId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
                         }
                       },
                       "required": {
@@ -5627,7 +6244,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Records a herbicide-free weeding pass against a field cell, including coverage and labour-hours-saved metrics.",
+              "description": "Records a herbicide-free weeding pass with before-and-after weed density measurements.",
               "displayName": "Log Weeding Pass",
               "icon": {
                 "type": "blueprint",
@@ -5643,16 +6260,19 @@
             "parameterOrdering": [
               "entityId",
               "passId",
-              "coveragePercent",
-              "passDate",
+              "passTimestamp",
+              "areaCoveredHectares",
               "egressPermitted",
               "executionMode",
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "methodCode",
-              "labourHoursSaved",
-              "isComplete",
+              "weedDensityBefore",
+              "weedDensityAfter",
+              "isCompleted",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -5681,62 +6301,98 @@
                   "typeClasses": []
                 }
               },
-              "coveragePercent": {
-                "id": "coveragePercent",
-                "type": {
-                  "type": "double",
-                  "double": {}
-                },
-                "displayMetadata": {
-                  "displayName": "CoveragePercent",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "passDate": {
-                "id": "passDate",
+              "passTimestamp": {
+                "id": "passTimestamp",
                 "type": {
                   "type": "timestamp",
                   "timestamp": {}
                 },
                 "displayMetadata": {
-                  "displayName": "PassDate",
+                  "displayName": "PassTimestamp",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "methodCode": {
-                "id": "methodCode",
-                "type": {
-                  "type": "string",
-                  "string": {}
-                },
-                "displayMetadata": {
-                  "displayName": "MethodCode",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "labourHoursSaved": {
-                "id": "labourHoursSaved",
+              "areaCoveredHectares": {
+                "id": "areaCoveredHectares",
                 "type": {
                   "type": "double",
                   "double": {}
                 },
                 "displayMetadata": {
-                  "displayName": "LabourHoursSaved",
+                  "displayName": "AreaCoveredHectares",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "isComplete": {
-                "id": "isComplete",
+              "weedDensityBefore": {
+                "id": "weedDensityBefore",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "WeedDensityBefore",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "weedDensityAfter": {
+                "id": "weedDensityAfter",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "WeedDensityAfter",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "isCompleted": {
+                "id": "isCompleted",
                 "type": {
                   "type": "boolean",
                   "boolean": {}
                 },
                 "displayMetadata": {
-                  "displayName": "IsComplete",
+                  "displayName": "IsCompleted",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -5844,29 +6500,37 @@
                         "type": "parameterId",
                         "parameterId": "entityId"
                       },
-                      "harvestId": {
+                      "attestationId": {
                         "type": "parameterId",
-                        "parameterId": "harvestId"
+                        "parameterId": "attestationId"
                       },
-                      "yieldTonsPerHectare": {
+                      "yieldTonnesPerHectare": {
                         "type": "parameterId",
-                        "parameterId": "yieldTonsPerHectare"
+                        "parameterId": "yieldTonnesPerHectare"
                       },
-                      "harvestDate": {
+                      "harvestTimestamp": {
                         "type": "parameterId",
-                        "parameterId": "harvestDate"
+                        "parameterId": "harvestTimestamp"
                       },
-                      "qualityGrade": {
+                      "isCertified": {
                         "type": "parameterId",
-                        "parameterId": "qualityGrade"
+                        "parameterId": "isCertified"
                       },
-                      "isVerified": {
+                      "grainQualityGrade": {
                         "type": "parameterId",
-                        "parameterId": "isVerified"
+                        "parameterId": "grainQualityGrade"
                       },
-                      "storageLocation": {
+                      "repositoryAnchorId": {
                         "type": "parameterId",
-                        "parameterId": "storageLocation"
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -5942,7 +6606,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "harvestId": {
+                "attestationId": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5970,7 +6634,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "yieldTonsPerHectare": {
+                "yieldTonnesPerHectare": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5998,7 +6662,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "harvestDate": {
+                "harvestTimestamp": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6026,35 +6690,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "qualityGrade": {
-                  "defaultValidation": {
-                    "display": {
-                      "renderHint": {
-                        "type": "textInput",
-                        "textInput": {}
-                      },
-                      "visibility": {
-                        "type": "editable",
-                        "editable": {}
-                      }
-                    },
-                    "validation": {
-                      "allowedValues": {
-                        "type": "text",
-                        "text": {
-                          "type": "text",
-                          "text": {}
-                        }
-                      },
-                      "required": {
-                        "type": "notRequired",
-                        "notRequired": {}
-                      }
-                    }
-                  },
-                  "conditionalOverrides": []
-                },
-                "isVerified": {
+                "isCertified": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6082,7 +6718,91 @@
                   },
                   "conditionalOverrides": []
                 },
-                "storageLocation": {
+                "grainQualityGrade": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "repositoryAnchorId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "canonicalTargetId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6352,7 +7072,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.",
+              "description": "Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.",
               "displayName": "Certify Harvest Attestation",
               "icon": {
                 "type": "blueprint",
@@ -6367,17 +7087,19 @@
             },
             "parameterOrdering": [
               "entityId",
-              "harvestId",
-              "yieldTonsPerHectare",
-              "harvestDate",
+              "attestationId",
+              "yieldTonnesPerHectare",
+              "harvestTimestamp",
               "egressPermitted",
               "executionMode",
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "qualityGrade",
-              "isVerified",
-              "storageLocation",
+              "isCertified",
+              "grainQualityGrade",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -6394,74 +7116,98 @@
                   "typeClasses": []
                 }
               },
-              "harvestId": {
-                "id": "harvestId",
+              "attestationId": {
+                "id": "attestationId",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "HarvestId",
+                  "displayName": "AttestationId",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "yieldTonsPerHectare": {
-                "id": "yieldTonsPerHectare",
+              "yieldTonnesPerHectare": {
+                "id": "yieldTonnesPerHectare",
                 "type": {
                   "type": "double",
                   "double": {}
                 },
                 "displayMetadata": {
-                  "displayName": "YieldTonsPerHectare",
+                  "displayName": "YieldTonnesPerHectare",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "harvestDate": {
-                "id": "harvestDate",
+              "harvestTimestamp": {
+                "id": "harvestTimestamp",
                 "type": {
                   "type": "timestamp",
                   "timestamp": {}
                 },
                 "displayMetadata": {
-                  "displayName": "HarvestDate",
+                  "displayName": "HarvestTimestamp",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "qualityGrade": {
-                "id": "qualityGrade",
-                "type": {
-                  "type": "string",
-                  "string": {}
-                },
-                "displayMetadata": {
-                  "displayName": "QualityGrade",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "isVerified": {
-                "id": "isVerified",
+              "isCertified": {
+                "id": "isCertified",
                 "type": {
                   "type": "boolean",
                   "boolean": {}
                 },
                 "displayMetadata": {
-                  "displayName": "IsVerified",
+                  "displayName": "IsCertified",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "storageLocation": {
-                "id": "storageLocation",
+              "grainQualityGrade": {
+                "id": "grainQualityGrade",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "StorageLocation",
+                  "displayName": "GrainQualityGrade",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -6573,25 +7319,37 @@
                         "type": "parameterId",
                         "parameterId": "reportId"
                       },
-                      "nutrientRecoveryIndex": {
+                      "phLevel": {
                         "type": "parameterId",
-                        "parameterId": "nutrientRecoveryIndex"
+                        "parameterId": "phLevel"
                       },
-                      "reportDate": {
+                      "organicMatterPercent": {
                         "type": "parameterId",
-                        "parameterId": "reportDate"
+                        "parameterId": "organicMatterPercent"
                       },
-                      "microbialActivityScore": {
+                      "nutrientIndex": {
                         "type": "parameterId",
-                        "parameterId": "microbialActivityScore"
+                        "parameterId": "nutrientIndex"
                       },
-                      "erosionRiskLevel": {
+                      "reportTimestamp": {
                         "type": "parameterId",
-                        "parameterId": "erosionRiskLevel"
+                        "parameterId": "reportTimestamp"
                       },
-                      "isAuditComplete": {
+                      "isRegenerationConfirmed": {
                         "type": "parameterId",
-                        "parameterId": "isAuditComplete"
+                        "parameterId": "isRegenerationConfirmed"
+                      },
+                      "repositoryAnchorId": {
+                        "type": "parameterId",
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -6695,7 +7453,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "nutrientRecoveryIndex": {
+                "phLevel": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6723,12 +7481,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "reportDate": {
+                "organicMatterPercent": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "dateTimePicker",
-                        "dateTimePicker": {}
+                        "type": "numericInput",
+                        "numericInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -6737,10 +7495,10 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "datetime",
-                        "datetime": {
-                          "type": "datetime",
-                          "datetime": {}
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
                         }
                       },
                       "required": {
@@ -6751,7 +7509,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "microbialActivityScore": {
+                "nutrientIndex": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6779,7 +7537,63 @@
                   },
                   "conditionalOverrides": []
                 },
-                "erosionRiskLevel": {
+                "reportTimestamp": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "dateTimePicker",
+                        "dateTimePicker": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "datetime",
+                        "datetime": {
+                          "type": "datetime",
+                          "datetime": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "isRegenerationConfirmed": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "repositoryAnchorId": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -6807,12 +7621,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "isAuditComplete": {
+                "canonicalTargetId": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "checkbox",
-                        "checkbox": {}
+                        "type": "textInput",
+                        "textInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -6821,10 +7635,38 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "boolean",
-                        "boolean": {
-                          "type": "boolean",
-                          "boolean": {}
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
                         }
                       },
                       "required": {
@@ -7077,7 +7919,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.",
+              "description": "Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.",
               "displayName": "Generate Soil Regeneration Report",
               "icon": {
                 "type": "blueprint",
@@ -7093,16 +7935,19 @@
             "parameterOrdering": [
               "entityId",
               "reportId",
-              "nutrientRecoveryIndex",
-              "reportDate",
+              "phLevel",
+              "organicMatterPercent",
               "egressPermitted",
               "executionMode",
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "microbialActivityScore",
-              "erosionRiskLevel",
-              "isAuditComplete",
+              "nutrientIndex",
+              "reportTimestamp",
+              "isRegenerationConfirmed",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -7131,62 +7976,98 @@
                   "typeClasses": []
                 }
               },
-              "nutrientRecoveryIndex": {
-                "id": "nutrientRecoveryIndex",
+              "phLevel": {
+                "id": "phLevel",
                 "type": {
                   "type": "double",
                   "double": {}
                 },
                 "displayMetadata": {
-                  "displayName": "NutrientRecoveryIndex",
+                  "displayName": "PhLevel",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "reportDate": {
-                "id": "reportDate",
+              "organicMatterPercent": {
+                "id": "organicMatterPercent",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OrganicMatterPercent",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "nutrientIndex": {
+                "id": "nutrientIndex",
+                "type": {
+                  "type": "integer",
+                  "integer": {}
+                },
+                "displayMetadata": {
+                  "displayName": "NutrientIndex",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "reportTimestamp": {
+                "id": "reportTimestamp",
                 "type": {
                   "type": "timestamp",
                   "timestamp": {}
                 },
                 "displayMetadata": {
-                  "displayName": "ReportDate",
+                  "displayName": "ReportTimestamp",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "microbialActivityScore": {
-                "id": "microbialActivityScore",
-                "type": {
-                  "type": "double",
-                  "double": {}
-                },
-                "displayMetadata": {
-                  "displayName": "MicrobialActivityScore",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "erosionRiskLevel": {
-                "id": "erosionRiskLevel",
-                "type": {
-                  "type": "string",
-                  "string": {}
-                },
-                "displayMetadata": {
-                  "displayName": "ErosionRiskLevel",
-                  "description": "",
-                  "typeClasses": []
-                }
-              },
-              "isAuditComplete": {
-                "id": "isAuditComplete",
+              "isRegenerationConfirmed": {
+                "id": "isRegenerationConfirmed",
                 "type": {
                   "type": "boolean",
                   "boolean": {}
                 },
                 "displayMetadata": {
-                  "displayName": "IsAuditComplete",
+                  "displayName": "IsRegenerationConfirmed",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -7298,25 +8179,37 @@
                         "type": "parameterId",
                         "parameterId": "gateId"
                       },
-                      "gateType": {
+                      "gateStatus": {
                         "type": "parameterId",
-                        "parameterId": "gateType"
+                        "parameterId": "gateStatus"
                       },
-                      "isSatisfied": {
+                      "labourHoursFreed": {
                         "type": "parameterId",
-                        "parameterId": "isSatisfied"
+                        "parameterId": "labourHoursFreed"
                       },
-                      "satisfiedDate": {
+                      "dividendCouplingRatio": {
                         "type": "parameterId",
-                        "parameterId": "satisfiedDate"
+                        "parameterId": "dividendCouplingRatio"
                       },
-                      "requiredApprovals": {
+                      "approvalTimestamp": {
                         "type": "parameterId",
-                        "parameterId": "requiredApprovals"
+                        "parameterId": "approvalTimestamp"
                       },
-                      "currentApprovals": {
+                      "isApproved": {
                         "type": "parameterId",
-                        "parameterId": "currentApprovals"
+                        "parameterId": "isApproved"
+                      },
+                      "repositoryAnchorId": {
+                        "type": "parameterId",
+                        "parameterId": "repositoryAnchorId"
+                      },
+                      "canonicalTargetId": {
+                        "type": "parameterId",
+                        "parameterId": "canonicalTargetId"
+                      },
+                      "ontologyVerificationState": {
+                        "type": "parameterId",
+                        "parameterId": "ontologyVerificationState"
                       },
                       "validationDigest": {
                         "type": "parameterId",
@@ -7420,7 +8313,7 @@
                   },
                   "conditionalOverrides": []
                 },
-                "gateType": {
+                "gateStatus": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -7448,12 +8341,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "isSatisfied": {
+                "labourHoursFreed": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "checkbox",
-                        "checkbox": {}
+                        "type": "numericInput",
+                        "numericInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -7462,10 +8355,10 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "boolean",
-                        "boolean": {
-                          "type": "boolean",
-                          "boolean": {}
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
                         }
                       },
                       "required": {
@@ -7476,7 +8369,35 @@
                   },
                   "conditionalOverrides": []
                 },
-                "satisfiedDate": {
+                "dividendCouplingRatio": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "approvalTimestamp": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -7504,12 +8425,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "requiredApprovals": {
+                "isApproved": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "numericInput",
-                        "numericInput": {}
+                        "type": "checkbox",
+                        "checkbox": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -7518,10 +8439,10 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "range",
-                        "range": {
-                          "type": "range",
-                          "range": {}
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
                         }
                       },
                       "required": {
@@ -7532,12 +8453,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "currentApprovals": {
+                "repositoryAnchorId": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "numericInput",
-                        "numericInput": {}
+                        "type": "textInput",
+                        "textInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -7546,10 +8467,66 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "range",
-                        "range": {
-                          "type": "range",
-                          "range": {}
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "canonicalTargetId": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "ontologyVerificationState": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
                         }
                       },
                       "required": {
@@ -7802,7 +8779,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.",
+              "description": "Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.",
               "displayName": "Approve Labour Liberation Gate",
               "icon": {
                 "type": "blueprint",
@@ -7818,16 +8795,19 @@
             "parameterOrdering": [
               "entityId",
               "gateId",
-              "gateType",
-              "isSatisfied",
+              "gateStatus",
+              "labourHoursFreed",
               "egressPermitted",
               "executionMode",
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "satisfiedDate",
-              "requiredApprovals",
-              "currentApprovals",
+              "dividendCouplingRatio",
+              "approvalTimestamp",
+              "isApproved",
+              "repositoryAnchorId",
+              "canonicalTargetId",
+              "ontologyVerificationState",
               "updatedAt"
             ],
             "formContentOrdering": [],
@@ -7856,62 +8836,98 @@
                   "typeClasses": []
                 }
               },
-              "gateType": {
-                "id": "gateType",
+              "gateStatus": {
+                "id": "gateStatus",
                 "type": {
                   "type": "string",
                   "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "GateType",
+                  "displayName": "GateStatus",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "isSatisfied": {
-                "id": "isSatisfied",
+              "labourHoursFreed": {
+                "id": "labourHoursFreed",
                 "type": {
-                  "type": "boolean",
-                  "boolean": {}
+                  "type": "integer",
+                  "integer": {}
                 },
                 "displayMetadata": {
-                  "displayName": "IsSatisfied",
+                  "displayName": "LabourHoursFreed",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "satisfiedDate": {
-                "id": "satisfiedDate",
+              "dividendCouplingRatio": {
+                "id": "dividendCouplingRatio",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "DividendCouplingRatio",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "approvalTimestamp": {
+                "id": "approvalTimestamp",
                 "type": {
                   "type": "timestamp",
                   "timestamp": {}
                 },
                 "displayMetadata": {
-                  "displayName": "SatisfiedDate",
+                  "displayName": "ApprovalTimestamp",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "requiredApprovals": {
-                "id": "requiredApprovals",
+              "isApproved": {
+                "id": "isApproved",
                 "type": {
-                  "type": "integer",
-                  "integer": {}
+                  "type": "boolean",
+                  "boolean": {}
                 },
                 "displayMetadata": {
-                  "displayName": "RequiredApprovals",
+                  "displayName": "IsApproved",
                   "description": "",
                   "typeClasses": []
                 }
               },
-              "currentApprovals": {
-                "id": "currentApprovals",
+              "repositoryAnchorId": {
+                "id": "repositoryAnchorId",
                 "type": {
-                  "type": "integer",
-                  "integer": {}
+                  "type": "string",
+                  "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "CurrentApprovals",
+                  "displayName": "RepositoryAnchorId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "canonicalTargetId": {
+                "id": "canonicalTargetId",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "CanonicalTargetId",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "ontologyVerificationState": {
+                "id": "ontologyVerificationState",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "OntologyVerificationState",
                   "description": "",
                   "typeClasses": []
                 }
@@ -8015,9 +9031,567 @@
     }
   },
   "importedOntology": {
-    "objectTypes": {},
-    "sharedPropertyTypes": {},
-    "interfaceTypes": {},
+    "objectTypes": {
+      "gov.RepositoryAnchor": {
+        "objectType": {
+          "displayMetadata": {
+            "displayName": "Repository Anchor",
+            "icon": {
+              "type": "blueprint",
+              "blueprint": {
+                "locator": "cube",
+                "color": "#2D72D2"
+              }
+            },
+            "pluralDisplayName": "Repository Anchors",
+            "visibility": "NORMAL"
+          },
+          "primaryKeys": [
+            "repoId"
+          ],
+          "propertyTypes": {
+            "repoId": {
+              "apiName": "repoId",
+              "displayMetadata": {
+                "displayName": "Repository ID",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "org": {
+              "apiName": "org",
+              "displayMetadata": {
+                "displayName": "Owned Organization",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "verificationState": {
+              "apiName": "verificationState",
+              "displayMetadata": {
+                "displayName": "Verification State",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            }
+          },
+          "titlePropertyTypeRid": "repoId",
+          "apiName": "gov.RepositoryAnchor",
+          "status": {
+            "type": "active",
+            "active": {}
+          },
+          "redacted": false,
+          "implementsInterfaces2": [],
+          "allImplementsInterfaces": {}
+        },
+        "datasources": [
+          {
+            "datasourceName": "gov.RepositoryAnchor",
+            "datasource": {
+              "type": "datasetV2",
+              "datasetV2": {
+                "datasetRid": "gov.RepositoryAnchor",
+                "propertyMapping": {
+                  "repoId": {
+                    "type": "column",
+                    "column": "repoId"
+                  },
+                  "org": {
+                    "type": "column",
+                    "column": "org"
+                  },
+                  "verificationState": {
+                    "type": "column",
+                    "column": "verificationState"
+                  }
+                }
+              }
+            },
+            "editsConfiguration": {
+              "onlyAllowPrivilegedEdits": false
+            },
+            "redacted": false
+          }
+        ],
+        "entityMetadata": {
+          "arePatchesEnabled": false,
+          "aliases": []
+        },
+        "propertySecurityGroupPackagingVersion": {
+          "type": "v2",
+          "v2": {}
+        }
+      },
+      "oac.SekaiShushuDomain": {
+        "objectType": {
+          "displayMetadata": {
+            "displayName": "Sekai Shushu Domain",
+            "icon": {
+              "type": "blueprint",
+              "blueprint": {
+                "locator": "cube",
+                "color": "#2D72D2"
+              }
+            },
+            "pluralDisplayName": "Sekai Shushu Domains",
+            "visibility": "NORMAL"
+          },
+          "primaryKeys": [
+            "domainId"
+          ],
+          "propertyTypes": {
+            "domainId": {
+              "apiName": "domainId",
+              "displayMetadata": {
+                "displayName": "Canonical Parent ID",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "canonicalCode": {
+              "apiName": "canonicalCode",
+              "displayMetadata": {
+                "displayName": "Canonical Code",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            }
+          },
+          "titlePropertyTypeRid": "domainId",
+          "apiName": "oac.SekaiShushuDomain",
+          "status": {
+            "type": "active",
+            "active": {}
+          },
+          "redacted": false,
+          "implementsInterfaces2": [],
+          "allImplementsInterfaces": {}
+        },
+        "datasources": [
+          {
+            "datasourceName": "oac.SekaiShushuDomain",
+            "datasource": {
+              "type": "datasetV2",
+              "datasetV2": {
+                "datasetRid": "oac.SekaiShushuDomain",
+                "propertyMapping": {
+                  "domainId": {
+                    "type": "column",
+                    "column": "domainId"
+                  },
+                  "canonicalCode": {
+                    "type": "column",
+                    "column": "canonicalCode"
+                  }
+                }
+              }
+            },
+            "editsConfiguration": {
+              "onlyAllowPrivilegedEdits": false
+            },
+            "redacted": false
+          }
+        ],
+        "entityMetadata": {
+          "arePatchesEnabled": false,
+          "aliases": []
+        },
+        "propertySecurityGroupPackagingVersion": {
+          "type": "v2",
+          "v2": {}
+        }
+      }
+    },
+    "sharedPropertyTypes": {
+      "gov.validationDigest": {
+        "sharedPropertyType": {
+          "apiName": "gov.validationDigest",
+          "displayMetadata": {
+            "displayName": "gov.validationDigest",
+            "visibility": "NORMAL"
+          },
+          "type": {
+            "type": "string",
+            "string": {
+              "isLongText": false,
+              "supportsEfficientLeadingWildcard": false,
+              "supportsExactMatching": true
+            }
+          },
+          "aliases": [],
+          "indexedForSearch": true,
+          "typeClasses": []
+        }
+      },
+      "gov.executionMode": {
+        "sharedPropertyType": {
+          "apiName": "gov.executionMode",
+          "displayMetadata": {
+            "displayName": "gov.executionMode",
+            "visibility": "NORMAL"
+          },
+          "type": {
+            "type": "string",
+            "string": {
+              "isLongText": false,
+              "supportsEfficientLeadingWildcard": false,
+              "supportsExactMatching": true
+            }
+          },
+          "aliases": [],
+          "indexedForSearch": true,
+          "typeClasses": []
+        }
+      },
+      "gov.egressPermitted": {
+        "sharedPropertyType": {
+          "apiName": "gov.egressPermitted",
+          "displayMetadata": {
+            "displayName": "gov.egressPermitted",
+            "visibility": "NORMAL"
+          },
+          "type": {
+            "type": "boolean",
+            "boolean": {}
+          },
+          "aliases": [],
+          "indexedForSearch": true,
+          "typeClasses": []
+        }
+      },
+      "gov.governanceStatus": {
+        "sharedPropertyType": {
+          "apiName": "gov.governanceStatus",
+          "displayMetadata": {
+            "displayName": "gov.governanceStatus",
+            "visibility": "NORMAL"
+          },
+          "type": {
+            "type": "string",
+            "string": {
+              "isLongText": false,
+              "supportsEfficientLeadingWildcard": false,
+              "supportsExactMatching": true
+            }
+          },
+          "aliases": [],
+          "indexedForSearch": true,
+          "typeClasses": []
+        }
+      }
+    },
+    "interfaceTypes": {
+      "gov.DomainGovernedArtifact": {
+        "interfaceType": {
+          "apiName": "gov.DomainGovernedArtifact",
+          "displayMetadata": {
+            "displayName": "DomainGovernedArtifact",
+            "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+            "icon": {
+              "type": "blueprint",
+              "blueprint": {
+                "color": "#4C90F0",
+                "locator": "layout-hierarchy"
+              }
+            }
+          },
+          "status": {
+            "type": "active"
+          },
+          "extendsInterfaces": [],
+          "links": [],
+          "propertiesV2": {
+            "gov.validationDigest": {
+              "required": true,
+              "sharedPropertyType": {
+                "apiName": "gov.validationDigest",
+                "displayMetadata": {
+                  "displayName": "gov.validationDigest",
+                  "visibility": "NORMAL"
+                },
+                "type": {
+                  "type": "string",
+                  "string": {
+                    "isLongText": false,
+                    "supportsEfficientLeadingWildcard": false,
+                    "supportsExactMatching": true
+                  }
+                },
+                "aliases": [],
+                "indexedForSearch": true,
+                "typeClasses": []
+              }
+            },
+            "gov.executionMode": {
+              "required": true,
+              "sharedPropertyType": {
+                "apiName": "gov.executionMode",
+                "displayMetadata": {
+                  "displayName": "gov.executionMode",
+                  "visibility": "NORMAL"
+                },
+                "type": {
+                  "type": "string",
+                  "string": {
+                    "isLongText": false,
+                    "supportsEfficientLeadingWildcard": false,
+                    "supportsExactMatching": true
+                  }
+                },
+                "aliases": [],
+                "indexedForSearch": true,
+                "typeClasses": []
+              }
+            },
+            "gov.egressPermitted": {
+              "required": true,
+              "sharedPropertyType": {
+                "apiName": "gov.egressPermitted",
+                "displayMetadata": {
+                  "displayName": "gov.egressPermitted",
+                  "visibility": "NORMAL"
+                },
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "aliases": [],
+                "indexedForSearch": true,
+                "typeClasses": []
+              }
+            },
+            "gov.governanceStatus": {
+              "required": true,
+              "sharedPropertyType": {
+                "apiName": "gov.governanceStatus",
+                "displayMetadata": {
+                  "displayName": "gov.governanceStatus",
+                  "visibility": "NORMAL"
+                },
+                "type": {
+                  "type": "string",
+                  "string": {
+                    "isLongText": false,
+                    "supportsEfficientLeadingWildcard": false,
+                    "supportsExactMatching": true
+                  }
+                },
+                "aliases": [],
+                "indexedForSearch": true,
+                "typeClasses": []
+              }
+            }
+          },
+          "propertiesV3": {
+            "gov.validationDigest": {
+              "type": "sharedPropertyBasedPropertyType",
+              "sharedPropertyBasedPropertyType": {
+                "requireImplementation": true,
+                "sharedPropertyType": {
+                  "apiName": "gov.validationDigest",
+                  "displayMetadata": {
+                    "displayName": "gov.validationDigest",
+                    "visibility": "NORMAL"
+                  },
+                  "type": {
+                    "type": "string",
+                    "string": {
+                      "isLongText": false,
+                      "supportsEfficientLeadingWildcard": false,
+                      "supportsExactMatching": true
+                    }
+                  },
+                  "aliases": [],
+                  "indexedForSearch": true,
+                  "typeClasses": []
+                }
+              }
+            },
+            "gov.executionMode": {
+              "type": "sharedPropertyBasedPropertyType",
+              "sharedPropertyBasedPropertyType": {
+                "requireImplementation": true,
+                "sharedPropertyType": {
+                  "apiName": "gov.executionMode",
+                  "displayMetadata": {
+                    "displayName": "gov.executionMode",
+                    "visibility": "NORMAL"
+                  },
+                  "type": {
+                    "type": "string",
+                    "string": {
+                      "isLongText": false,
+                      "supportsEfficientLeadingWildcard": false,
+                      "supportsExactMatching": true
+                    }
+                  },
+                  "aliases": [],
+                  "indexedForSearch": true,
+                  "typeClasses": []
+                }
+              }
+            },
+            "gov.egressPermitted": {
+              "type": "sharedPropertyBasedPropertyType",
+              "sharedPropertyBasedPropertyType": {
+                "requireImplementation": true,
+                "sharedPropertyType": {
+                  "apiName": "gov.egressPermitted",
+                  "displayMetadata": {
+                    "displayName": "gov.egressPermitted",
+                    "visibility": "NORMAL"
+                  },
+                  "type": {
+                    "type": "boolean",
+                    "boolean": {}
+                  },
+                  "aliases": [],
+                  "indexedForSearch": true,
+                  "typeClasses": []
+                }
+              }
+            },
+            "gov.governanceStatus": {
+              "type": "sharedPropertyBasedPropertyType",
+              "sharedPropertyBasedPropertyType": {
+                "requireImplementation": true,
+                "sharedPropertyType": {
+                  "apiName": "gov.governanceStatus",
+                  "displayMetadata": {
+                    "displayName": "gov.governanceStatus",
+                    "visibility": "NORMAL"
+                  },
+                  "type": {
+                    "type": "string",
+                    "string": {
+                      "isLongText": false,
+                      "supportsEfficientLeadingWildcard": false,
+                      "supportsExactMatching": true
+                    }
+                  },
+                  "aliases": [],
+                  "indexedForSearch": true,
+                  "typeClasses": []
+                }
+              }
+            }
+          },
+          "properties": [],
+          "extendsInterfacesMetadata": []
+        }
+      }
+    },
     "linkTypes": {},
     "actionTypes": {},
     "blockPermissionInformation": {

@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-sanae")
   (:iri-base "https://itonami.cloud/ns/sanae-field-agriculture-robotics#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :sanae-field-agriculture-robotics/FieldCell
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/cellCode :sanae-field-agriculture-robotics/regionName :sanae-field-agriculture-robotics/areaHectares :sanae-field-agriculture-robotics/soilType :sanae-field-agriculture-robotics/isActive :sanae-field-agriculture-robotics/lastUpdated])
-    (:invariant "A FieldCell must transition through registered → active → harvest-ready → fallow states in strict order; no backward transitions are permitt")
-    (:meaning "governor"))
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/cellId :sanae-field-agriculture-robotics/cellName :sanae-field-agriculture-robotics/areaHectares :sanae-field-agriculture-robotics/soilType :sanae-field-agriculture-robotics/isActive :sanae-field-agriculture-robotics/lastUpdated])
+    (:invariant "A FieldCell must have at least one SeedingAttestation before any WeedingPassRecord or HarvestAttestation may be created.")
+    (:meaning "Aggregate root governing all cultivation artifacts within a single field cell boundary."))
 
   (class :sanae-field-agriculture-robotics/SeedingAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/attestationId :sanae-field-agriculture-robotics/seedDensityPerM2 :sanae-field-agriculture-robotics/seedingDate :sanae-field-agriculture-robotics/viabilityScore :sanae-field-agriculture-robotics/isVerified :sanae-field-agriculture-robotics/operatorId])
-    (:invariant "Every SeedingAttestation, WeedingPassRecord, and HarvestAttestation must reference a FieldCell that is in the active state at the time of at")
-    (:meaning "validator"))
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/attestationId :sanae-field-agriculture-robotics/seedVariety :sanae-field-agriculture-robotics/seedingDensity :sanae-field-agriculture-robotics/operationTimestamp :sanae-field-agriculture-robotics/isVerified])
+    (:invariant "Each attestation in the chain must carry a validationDigest that matches the preceding artifact's execution mode binding.")
+    (:meaning "Governed chain linking seeding, weeding, and harvest attestations through validation digests."))
 
   (class :sanae-field-agriculture-robotics/WeedingPassRecord
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/passId :sanae-field-agriculture-robotics/coveragePercent :sanae-field-agriculture-robotics/passDate :sanae-field-agriculture-robotics/methodCode :sanae-field-agriculture-robotics/labourHoursSaved :sanae-field-agriculture-robotics/isComplete])
-    (:invariant "No LabourLiberationGate of type displacement-dividend may be satisfied unless the cumulative labourHoursSaved across all WeedingPassRecords")
-    (:meaning "gatekeeper"))
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/passId :sanae-field-agriculture-robotics/passTimestamp :sanae-field-agriculture-robotics/areaCoveredHectares :sanae-field-agriculture-robotics/weedDensityBefore :sanae-field-agriculture-robotics/weedDensityAfter :sanae-field-agriculture-robotics/isCompleted])
+    (:invariant "SoilRegenerationReport must be generated within 90 days of the most recent WeedingPassRecord on the same FieldCell.")
+    (:meaning "Continuous monitoring concept ensuring soil regeneration reports reflect current field conditions."))
 
   (class :sanae-field-agriculture-robotics/HarvestAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/harvestId :sanae-field-agriculture-robotics/yieldTonsPerHectare :sanae-field-agriculture-robotics/harvestDate :sanae-field-agriculture-robotics/qualityGrade :sanae-field-agriculture-robotics/isVerified :sanae-field-agriculture-robotics/storageLocation])
-    (:invariant "A FieldCell cannot receive a new SeedingAttestation if its most recent SoilRegenerationReport shows an erosionRiskLevel of high; the cell mu")
-    (:meaning "auditor"))
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/attestationId :sanae-field-agriculture-robotics/yieldTonnesPerHectare :sanae-field-agriculture-robotics/harvestTimestamp :sanae-field-agriculture-robotics/isCertified :sanae-field-agriculture-robotics/grainQualityGrade])
+    (:invariant "LabourLiberationGate.approvalTimestamp must be after the associated HarvestAttestation.harvestTimestamp, and dividendCouplingRatio must be n")
+    (:meaning "Policy concept governing the displacement-dividend coupling ratio and approval gates."))
 
   (class :sanae-field-agriculture-robotics/SoilRegenerationReport
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/reportId :sanae-field-agriculture-robotics/nutrientRecoveryIndex :sanae-field-agriculture-robotics/reportDate :sanae-field-agriculture-robotics/microbialActivityScore :sanae-field-agriculture-robotics/erosionRiskLevel :sanae-field-agriculture-robotics/isAuditComplete])
-    (:invariant "A LabourLiberationGate of type witness requires at least two distinct operatorId values among currentApprovals to be satisfied, ensuring no")
-    (:meaning "oversight"))
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/reportId :sanae-field-agriculture-robotics/phLevel :sanae-field-agriculture-robotics/organicMatterPercent :sanae-field-agriculture-robotics/nutrientIndex :sanae-field-agriculture-robotics/reportTimestamp :sanae-field-agriculture-robotics/isRegenerationConfirmed])
+    (:invariant "FieldCell.isActive must remain true from the first SeedingAttestation until the final HarvestAttestation is certified.")
+    (:meaning "Lifecycle concept tracking the full state machine from field preparation through seeding, weeding, and harvest."))
 
   (class :sanae-field-agriculture-robotics/LabourLiberationGate
     (:extends [:kotoba/Resource])
-    (:implements [:sanae-field-agriculture-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sanae-field-agriculture-robotics/entityId)
-    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/gateId :sanae-field-agriculture-robotics/gateType :sanae-field-agriculture-robotics/isSatisfied :sanae-field-agriculture-robotics/satisfiedDate :sanae-field-agriculture-robotics/requiredApprovals :sanae-field-agriculture-robotics/currentApprovals])
+    (:required [:sanae-field-agriculture-robotics/entityId :sanae-field-agriculture-robotics/gateId :sanae-field-agriculture-robotics/gateStatus :sanae-field-agriculture-robotics/labourHoursFreed :sanae-field-agriculture-robotics/dividendCouplingRatio :sanae-field-agriculture-robotics/approvalTimestamp :sanae-field-agriculture-robotics/isApproved])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A governance gate that must be satisfied before sanae can deploy live robotic actuation, ensuring displacement-dividend coupling and human oversight."))
+    (:meaning "A governance gate controlling displacement-dividend coupling for agricultural labour liberation decisions."))
 
   (relation :sanae-field-agriculture-robotics/cellHasSeedingAttestation
     (:from :sanae-field-agriculture-robotics/FieldCell)
@@ -78,45 +86,57 @@
     (:to :sanae-field-agriculture-robotics/SoilRegenerationReport)
     (:foreign-key :sanae-field-agriculture-robotics/entityId))
 
-  (relation :sanae-field-agriculture-robotics/cellGatedByLabourLiberation
-    (:from :sanae-field-agriculture-robotics/FieldCell)
+  (relation :sanae-field-agriculture-robotics/harvestAttestationGatesLabourLiberation
+    (:from :sanae-field-agriculture-robotics/HarvestAttestation)
     (:to :sanae-field-agriculture-robotics/LabourLiberationGate)
     (:foreign-key :sanae-field-agriculture-robotics/entityId))
+
+  (cross-relation :sanae-field-agriculture-robotics/sanaeFieldAgricultureRoboticsToRepositoryAnchor
+    (:from :sanae-field-agriculture-robotics/FieldCell)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :sanae-field-agriculture-robotics/repositoryAnchorId))
+
+  (cross-relation :sanae-field-agriculture-robotics/sanaeFieldAgricultureRoboticsToCanonicalParent
+    (:from :sanae-field-agriculture-robotics/FieldCell)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :sanae-field-agriculture-robotics/canonicalTargetId))
 
   (action :sanae-field-agriculture-robotics/register-field-cell
     (:target :sanae-field-agriculture-robotics/FieldCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new agricultural field cell into the sanae management system with initial soil and area metadata."))
+    (:meaning "Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters."))
 
   (action :sanae-field-agriculture-robotics/attest-seeding-operation
     (:target :sanae-field-agriculture-robotics/SeedingAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics."))
+    (:meaning "Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode."))
 
   (action :sanae-field-agriculture-robotics/log-weeding-pass
     (:target :sanae-field-agriculture-robotics/WeedingPassRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a herbicide-free weeding pass against a field cell, including coverage and labour-hours-saved metrics."))
+    (:meaning "Records a herbicide-free weeding pass with before-and-after weed density measurements."))
 
   (action :sanae-field-agriculture-robotics/certify-harvest-attestation
     (:target :sanae-field-agriculture-robotics/HarvestAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell."))
+    (:meaning "Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade."))
 
   (action :sanae-field-agriculture-robotics/generate-soil-regeneration-report
     (:target :sanae-field-agriculture-robotics/SoilRegenerationReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity."))
+    (:meaning "Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics."))
 
   (action :sanae-field-agriculture-robotics/approve-labour-liberation-gate
     (:target :sanae-field-agriculture-robotics/LabourLiberationGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction."))
+    (:meaning "Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour."))
 
 )

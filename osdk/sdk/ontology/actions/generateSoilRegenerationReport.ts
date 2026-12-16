@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateSoilRegenerationReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +35,6 @@ export namespace generateSoilRegenerationReport {
       nullable: false;
       type: 'string';
     };
-    erosionRiskLevel: {
-      displayName: 'ErosionRiskLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,34 +47,52 @@ export namespace generateSoilRegenerationReport {
       nullable: false;
       type: 'string';
     };
-    isAuditComplete: {
-      displayName: 'IsAuditComplete';
+    isRegenerationConfirmed: {
+      displayName: 'IsRegenerationConfirmed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    microbialActivityScore: {
-      displayName: 'MicrobialActivityScore';
+    nutrientIndex: {
+      displayName: 'NutrientIndex';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'integer';
     };
-    nutrientRecoveryIndex: {
-      displayName: 'NutrientRecoveryIndex';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    organicMatterPercent: {
+      displayName: 'OrganicMatterPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    reportDate: {
-      displayName: 'ReportDate';
+    phLevel: {
+      displayName: 'PhLevel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
     reportId: {
       displayName: 'ReportId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    reportTimestamp: {
+      displayName: 'ReportTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +110,36 @@ export namespace generateSoilRegenerationReport {
   };
 
   /**
-   * Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.
+   * Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly erosionRiskLevel?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAuditComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRegenerationConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly microbialActivityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly nutrientIndex?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly nutrientRecoveryIndex: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly organicMatterPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly phLevel: ActionParam.PrimitiveType<'double'>;
 
     readonly reportId: ActionParam.PrimitiveType<'string'>;
+
+    readonly reportTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace generateSoilRegenerationReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.
+     * Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateSoilRegenerationReport.Params,
@@ -140,30 +164,33 @@ export namespace generateSoilRegenerationReport {
 }
 
 /**
- * Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.
+ * Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [erosionRiskLevel]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAuditComplete]
- * @param {ActionParam.PrimitiveType<"double">} [microbialActivityScore]
- * @param {ActionParam.PrimitiveType<"double">} nutrientRecoveryIndex
- * @param {ActionParam.PrimitiveType<"timestamp">} reportDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegenerationConfirmed]
+ * @param {ActionParam.PrimitiveType<"integer">} [nutrientIndex]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} organicMatterPercent
+ * @param {ActionParam.PrimitiveType<"double">} phLevel
  * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reportTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateSoilRegenerationReport extends ActionDefinition<generateSoilRegenerationReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateSoilRegenerationReport';
-    description: 'Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.';
+    description: 'Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.';
     displayName: 'Generate Soil Regeneration Report';
     modifiedEntities: {
       SoilRegenerationReport: {

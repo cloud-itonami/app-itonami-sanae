@@ -17,19 +17,22 @@ import type {
 
 export namespace WeedingPassRecord {
   export type PropertyKeys =
-    | 'coveragePercent'
+    | 'areaCoveredHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'labourHoursSaved'
-    | 'methodCode'
-    | 'passDate'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
     | 'passId'
+    | 'passTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'weedDensityAfter'
+    | 'weedDensityBefore';
 
   export interface Links {
     readonly fieldCell: $SingleLinkAccessor<FieldCell>;
@@ -39,9 +42,15 @@ export namespace WeedingPassRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CoveragePercent'
+     *   display name: 'AreaCoveredHectares'
      */
-    readonly coveragePercent: $PropType['double'] | undefined;
+    readonly areaCoveredHectares: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +84,33 @@ export namespace WeedingPassRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'IsCompleted'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LabourHoursSaved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly labourHoursSaved: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MethodCode'
-     */
-    readonly methodCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PassDate'
-     */
-    readonly passDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PassId'
      */
     readonly passId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PassTimestamp'
+     */
+    readonly passTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +123,18 @@ export namespace WeedingPassRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WeedDensityAfter'
+     */
+    readonly weedDensityAfter: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WeedDensityBefore'
+     */
+    readonly weedDensityBefore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface WeedingPassRecord extends $ObjectTypeDefinition {
     strictProps: WeedingPassRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeedingPassRecord';
-    description: 'A record of a herbicide-free weeding pass within a field cell, documenting coverage, method, and labour-liberation metrics.';
+    description: 'A record of a herbicide-free weeding pass executed by the Sanae autonomous weeding cell.';
     displayName: 'Weeding Pass Record';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface WeedingPassRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fieldCell: $ObjectMetadata.Link<FieldCell, false>;
@@ -168,9 +189,15 @@ export interface WeedingPassRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoveragePercent'
+       *   display name: 'AreaCoveredHectares'
        */
-      coveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      areaCoveredHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +231,33 @@ export interface WeedingPassRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'IsCompleted'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LabourHoursSaved'
+       *   display name: 'OntologyVerificationState'
        */
-      labourHoursSaved: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MethodCode'
-       */
-      methodCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PassDate'
-       */
-      passDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PassId'
        */
       passId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PassTimestamp'
+       */
+      passTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +270,18 @@ export interface WeedingPassRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WeedDensityAfter'
+       */
+      weedDensityAfter: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WeedDensityBefore'
+       */
+      weedDensityBefore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.WeedingPassRecord';
     status: 'ACTIVE';

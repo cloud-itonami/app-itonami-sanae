@@ -5,7 +5,8 @@ import type { SeedingAttestation } from './SeedingAttestation.js';
 import type { WeedingPassRecord } from './WeedingPassRecord.js';
 import type { HarvestAttestation } from './HarvestAttestation.js';
 import type { SoilRegenerationReport } from './SoilRegenerationReport.js';
-import type { LabourLiberationGate } from './LabourLiberationGate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,7 +23,9 @@ import type {
 export namespace FieldCell {
   export type PropertyKeys =
     | 'areaHectares'
-    | 'cellCode'
+    | 'canonicalTargetId'
+    | 'cellId'
+    | 'cellName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -30,17 +33,19 @@ export namespace FieldCell {
     | 'governanceStatus'
     | 'isActive'
     | 'lastUpdated'
-    | 'regionName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'soilType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly harvestAttestations: HarvestAttestation.ObjectSet;
-    readonly labourLiberationGates: LabourLiberationGate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly seedingAttestations: SeedingAttestation.ObjectSet;
     readonly soilRegenerationReports: SoilRegenerationReport.ObjectSet;
-    readonly weedingPasses: WeedingPassRecord.ObjectSet;
+    readonly weedingPassRecords: WeedingPassRecord.ObjectSet;
   }
 
   export interface Props {
@@ -53,9 +58,21 @@ export namespace FieldCell {
     /**
      *   property status: active
      *
-     *   display name: 'CellCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellId'
+     */
+    readonly cellId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellName'
+     */
+    readonly cellName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +118,15 @@ export namespace FieldCell {
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +175,7 @@ export interface FieldCell extends $ObjectTypeDefinition {
     strictProps: FieldCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FieldCell';
-    description: 'A bounded agricultural field cell managed by sanae robotics, representing a discrete plot for seeding, weeding, or harvest operations.';
+    description: 'A bounded agricultural field cell managed by the Sanae robotics organ, representing a discrete plot for seeding, weeding, or harvest operations.';
     displayName: 'Field Cell';
     icon: {
       type: 'blueprint';
@@ -161,17 +184,18 @@ export interface FieldCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       harvestAttestations: $ObjectMetadata.Link<HarvestAttestation, true>;
-      labourLiberationGates: $ObjectMetadata.Link<LabourLiberationGate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       seedingAttestations: $ObjectMetadata.Link<SeedingAttestation, true>;
       soilRegenerationReports: $ObjectMetadata.Link<SoilRegenerationReport, true>;
-      weedingPasses: $ObjectMetadata.Link<WeedingPassRecord, true>;
+      weedingPassRecords: $ObjectMetadata.Link<WeedingPassRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -186,9 +210,21 @@ export interface FieldCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellCode'
+       *   display name: 'CanonicalTargetId'
        */
-      cellCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellId'
+       */
+      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellName'
+       */
+      cellName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +270,15 @@ export interface FieldCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'OntologyVerificationState'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

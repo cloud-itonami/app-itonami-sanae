@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-labour-liberation-gate": {
       "apiName": "approve-labour-liberation-gate",
-      "description": "Records an approval against a labour liberation gate, incrementing the current approval count toward satisfaction.",
+      "description": "Approves a labour liberation gate decision, enabling displacement-dividend coupling for freed agricultural labour.",
       "displayName": "Approve Labour Liberation Gate",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "approvalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentApprovals": {
+        "dividendCouplingRatio": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CurrentApprovals",
+          "displayName": "DividendCouplingRatio",
           "required": false,
           "typeClasses": []
         },
@@ -83,12 +101,12 @@
           "required": true,
           "typeClasses": []
         },
-        "gateType": {
+        "gateStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateType",
+          "displayName": "GateStatus",
           "required": true,
           "typeClasses": []
         },
@@ -127,30 +145,39 @@
             }
           }
         },
-        "isSatisfied": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSatisfied",
-          "required": true,
+          "displayName": "IsApproved",
+          "required": false,
           "typeClasses": []
         },
-        "requiredApprovals": {
+        "labourHoursFreed": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RequiredApprovals",
+          "displayName": "LabourHoursFreed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "satisfiedDate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SatisfiedDate",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "attest-seeding-operation": {
       "apiName": "attest-seeding-operation",
-      "description": "Creates a seeding attestation record for a field cell, capturing seed density, timing, and viability metrics.",
+      "description": "Creates a governed attestation for a precision seeding operation, binding the validation digest to execution mode.",
       "displayName": "Attest Seeding Operation",
       "operations": [
         {
@@ -196,6 +223,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -294,30 +330,48 @@
           "required": false,
           "typeClasses": []
         },
-        "operatorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "seedDensityPerM2": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SeedDensityPerM2",
-          "required": true,
-          "typeClasses": []
-        },
-        "seedingDate": {
+        "operationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SeedingDate",
+          "displayName": "OperationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "seedVariety": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SeedVariety",
+          "required": true,
+          "typeClasses": []
+        },
+        "seedingDensity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SeedingDensity",
           "required": true,
           "typeClasses": []
         },
@@ -337,15 +391,6 @@
           "description": "",
           "displayName": "ValidationDigest",
           "required": true,
-          "typeClasses": []
-        },
-        "viabilityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ViabilityScore",
-          "required": false,
           "typeClasses": []
         }
       },
@@ -354,7 +399,7 @@
     },
     "certify-harvest-attestation": {
       "apiName": "certify-harvest-attestation",
-      "description": "Creates and cryptographically verifies a harvest attestation for a completed harvest operation in a field cell.",
+      "description": "Certifies a harvest attestation by validating yield metrics and assigning a grain quality grade.",
       "displayName": "Certify Harvest Attestation",
       "operations": [
         {
@@ -363,6 +408,24 @@
         }
       ],
       "parameters": {
+        "attestationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,48 +515,48 @@
             }
           }
         },
-        "harvestDate": {
+        "grainQualityGrade": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GrainQualityGrade",
+          "required": false,
+          "typeClasses": []
+        },
+        "harvestTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "HarvestDate",
+          "displayName": "HarvestTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "harvestId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HarvestId",
-          "required": true,
-          "typeClasses": []
-        },
-        "isVerified": {
+        "isCertified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsCertified",
           "required": false,
           "typeClasses": []
         },
-        "qualityGrade": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QualityGrade",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "storageLocation": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorageLocation",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -515,12 +578,12 @@
           "required": true,
           "typeClasses": []
         },
-        "yieldTonsPerHectare": {
+        "yieldTonnesPerHectare": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "YieldTonsPerHectare",
+          "displayName": "YieldTonnesPerHectare",
           "required": true,
           "typeClasses": []
         }
@@ -530,7 +593,7 @@
     },
     "generate-soil-regeneration-report": {
       "apiName": "generate-soil-regeneration-report",
-      "description": "Produces a soil regeneration audit report for a field cell, measuring nutrient recovery and microbial activity.",
+      "description": "Generates a soil regeneration audit report capturing pH, organic matter, and nutrient index metrics.",
       "displayName": "Generate Soil Regeneration Report",
       "operations": [
         {
@@ -539,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -564,15 +636,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "erosionRiskLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ErosionRiskLevel",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -637,39 +700,48 @@
             }
           }
         },
-        "isAuditComplete": {
+        "isRegenerationConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAuditComplete",
+          "displayName": "IsRegenerationConfirmed",
           "required": false,
           "typeClasses": []
         },
-        "microbialActivityScore": {
+        "nutrientIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NutrientIndex",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "organicMatterPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MicrobialActivityScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "nutrientRecoveryIndex": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NutrientRecoveryIndex",
+          "displayName": "OrganicMatterPercent",
           "required": true,
           "typeClasses": []
         },
-        "reportDate": {
+        "phLevel": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ReportDate",
+          "displayName": "PhLevel",
           "required": true,
           "typeClasses": []
         },
@@ -680,6 +752,24 @@
           "description": "",
           "displayName": "ReportId",
           "required": true,
+          "typeClasses": []
+        },
+        "reportTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +796,7 @@
     },
     "log-weeding-pass": {
       "apiName": "log-weeding-pass",
-      "description": "Records a herbicide-free weeding pass against a field cell, including coverage and labour-hours-saved metrics.",
+      "description": "Records a herbicide-free weeding pass with before-and-after weed density measurements.",
       "displayName": "Log Weeding Pass",
       "operations": [
         {
@@ -715,13 +805,22 @@
         }
       ],
       "parameters": {
-        "coveragePercent": {
+        "areaCoveredHectares": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CoveragePercent",
+          "displayName": "AreaCoveredHectares",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,40 +912,22 @@
             }
           }
         },
-        "isComplete": {
+        "isCompleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsComplete",
+          "displayName": "IsCompleted",
           "required": false,
           "typeClasses": []
         },
-        "labourHoursSaved": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LabourHoursSaved",
-          "required": false,
-          "typeClasses": []
-        },
-        "methodCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MethodCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "passDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PassDate",
-          "required": true,
           "typeClasses": []
         },
         "passId": {
@@ -856,6 +937,24 @@
           "description": "",
           "displayName": "PassId",
           "required": true,
+          "typeClasses": []
+        },
+        "passTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PassTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -875,6 +974,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "weedDensityAfter": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WeedDensityAfter",
+          "required": false,
+          "typeClasses": []
+        },
+        "weedDensityBefore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WeedDensityBefore",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.log-weeding-pass",
@@ -882,7 +999,7 @@
     },
     "register-field-cell": {
       "apiName": "register-field-cell",
-      "description": "Registers a new agricultural field cell into the sanae management system with initial soil and area metadata.",
+      "description": "Registers a new field cell into the Sanae cultivation registry with initial soil and area parameters.",
       "displayName": "Register Field Cell",
       "operations": [
         {
@@ -900,12 +1017,30 @@
           "required": true,
           "typeClasses": []
         },
-        "cellCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellCode",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cellId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellId",
+          "required": true,
+          "typeClasses": []
+        },
+        "cellName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellName",
           "required": true,
           "typeClasses": []
         },
@@ -1016,13 +1151,22 @@
           "required": false,
           "typeClasses": []
         },
-        "regionName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "soilType": {
@@ -1059,117 +1203,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sanae under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FieldCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1186,9 +1322,9 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "weedingPasses",
+          "apiName": "weedingPassRecords",
           "cardinality": "MANY",
-          "displayName": "weedingPasses",
+          "displayName": "weedingPassRecords",
           "linkTypeRid": "ri.FieldCell.cell-has-weeding-pass.WeedingPassRecord",
           "objectTypeApiName": "WeedingPassRecord",
           "status": "ACTIVE"
@@ -1210,11 +1346,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "labourLiberationGates",
-          "cardinality": "MANY",
-          "displayName": "labourLiberationGates",
-          "linkTypeRid": "ri.FieldCell.cell-gated-by-labour-liberation.LabourLiberationGate",
-          "objectTypeApiName": "LabourLiberationGate",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sanae-field-agriculture-robotics-to-repository-anchor.FieldCell",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sanae-field-agriculture-robotics-to-canonical-parent.FieldCell",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1222,7 +1368,7 @@
         "aliases": [],
         "apiName": "FieldCell",
         "datasources": [],
-        "description": "A bounded agricultural field cell managed by sanae robotics, representing a discrete plot for seeding, weeding, or harvest operations.",
+        "description": "A bounded agricultural field cell managed by the Sanae robotics organ, representing a discrete plot for seeding, weeding, or harvest operations.",
         "displayName": "Field Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1244,12 +1390,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellCode",
-            "rid": "ri.FieldCell.cellCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FieldCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellId",
+            "rid": "ri.FieldCell.cellId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellName",
+            "rid": "ri.FieldCell.cellName",
             "status": {
               "type": "active"
             },
@@ -1340,12 +1510,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionName",
-            "rid": "ri.FieldCell.regionName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FieldCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FieldCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1398,7 +1580,7 @@
     "HarvestAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1414,13 +1596,21 @@
           "linkTypeRid": "ri.FieldCell.cell-has-harvest-attestation.HarvestAttestation",
           "objectTypeApiName": "FieldCell",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "labourLiberationGates",
+          "cardinality": "MANY",
+          "displayName": "labourLiberationGates",
+          "linkTypeRid": "ri.HarvestAttestation.harvest-attestation-gates-labour-liberation.LabourLiberationGate",
+          "objectTypeApiName": "LabourLiberationGate",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "HarvestAttestation",
         "datasources": [],
-        "description": "A verified record of a harvest operation within a field cell, attesting to yield, quality, and post-harvest handling.",
+        "description": "A governed attestation record documenting a harvest operation and yield metrics within a field cell.",
         "displayName": "Harvest Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1430,6 +1620,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationId",
+            "rid": "ri.HarvestAttestation.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HarvestAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1490,60 +1704,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "harvestDate": {
+          "grainQualityGrade": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GrainQualityGrade",
+            "rid": "ri.HarvestAttestation.grainQualityGrade",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "harvestTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HarvestDate",
-            "rid": "ri.HarvestAttestation.harvestDate",
+            "displayName": "HarvestTimestamp",
+            "rid": "ri.HarvestAttestation.harvestTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "harvestId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HarvestId",
-            "rid": "ri.HarvestAttestation.harvestId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isVerified": {
+          "isCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.HarvestAttestation.isVerified",
+            "displayName": "IsCertified",
+            "rid": "ri.HarvestAttestation.isCertified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualityGrade": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "QualityGrade",
-            "rid": "ri.HarvestAttestation.qualityGrade",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HarvestAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageLocation": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StorageLocation",
-            "rid": "ri.HarvestAttestation.storageLocation",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HarvestAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1574,12 +1788,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "yieldTonsPerHectare": {
+          "yieldTonnesPerHectare": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "YieldTonsPerHectare",
-            "rid": "ri.HarvestAttestation.yieldTonsPerHectare",
+            "displayName": "YieldTonnesPerHectare",
+            "rid": "ri.HarvestAttestation.yieldTonnesPerHectare",
             "status": {
               "type": "active"
             },
@@ -1596,7 +1810,7 @@
     "LabourLiberationGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1605,12 +1819,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "fieldCell",
+          "apiName": "harvestAttestation",
           "cardinality": "ONE",
-          "displayName": "fieldCell",
+          "displayName": "harvestAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FieldCell.cell-gated-by-labour-liberation.LabourLiberationGate",
-          "objectTypeApiName": "FieldCell",
+          "linkTypeRid": "ri.HarvestAttestation.harvest-attestation-gates-labour-liberation.LabourLiberationGate",
+          "objectTypeApiName": "HarvestAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1618,7 +1832,7 @@
         "aliases": [],
         "apiName": "LabourLiberationGate",
         "datasources": [],
-        "description": "A governance gate that must be satisfied before sanae can deploy live robotic actuation, ensuring displacement-dividend coupling and human oversight.",
+        "description": "A governance gate controlling displacement-dividend coupling for agricultural labour liberation decisions.",
         "displayName": "Labour Liberation Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1628,6 +1842,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovalTimestamp",
+            "rid": "ri.LabourLiberationGate.approvalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LabourLiberationGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1640,12 +1878,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentApprovals": {
+          "dividendCouplingRatio": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "CurrentApprovals",
-            "rid": "ri.LabourLiberationGate.currentApprovals",
+            "displayName": "DividendCouplingRatio",
+            "rid": "ri.LabourLiberationGate.dividendCouplingRatio",
             "status": {
               "type": "active"
             },
@@ -1700,12 +1938,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateType": {
+          "gateStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateType",
-            "rid": "ri.LabourLiberationGate.gateType",
+            "displayName": "GateStatus",
+            "rid": "ri.LabourLiberationGate.gateStatus",
             "status": {
               "type": "active"
             },
@@ -1724,36 +1962,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSatisfied": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSatisfied",
-            "rid": "ri.LabourLiberationGate.isSatisfied",
+            "displayName": "IsApproved",
+            "rid": "ri.LabourLiberationGate.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredApprovals": {
+          "labourHoursFreed": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RequiredApprovals",
-            "rid": "ri.LabourLiberationGate.requiredApprovals",
+            "displayName": "LabourHoursFreed",
+            "rid": "ri.LabourLiberationGate.labourHoursFreed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "satisfiedDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SatisfiedDate",
-            "rid": "ri.LabourLiberationGate.satisfiedDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LabourLiberationGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LabourLiberationGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1794,7 +2044,7 @@
     "SeedingAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1816,7 +2066,7 @@
         "aliases": [],
         "apiName": "SeedingAttestation",
         "datasources": [],
-        "description": "A verified record of a precision-seeding operation within a field cell, attesting to seed density, timing, and viability.",
+        "description": "A governed attestation record documenting a precision seeding operation within a field cell.",
         "displayName": "Seeding Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1832,6 +2082,18 @@
             },
             "displayName": "AttestationId",
             "rid": "ri.SeedingAttestation.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeedingAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1910,36 +2172,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.SeedingAttestation.operatorId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeedingAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seedDensityPerM2": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SeedDensityPerM2",
-            "rid": "ri.SeedingAttestation.seedDensityPerM2",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "seedingDate": {
+          "operationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SeedingDate",
-            "rid": "ri.SeedingAttestation.seedingDate",
+            "displayName": "OperationTimestamp",
+            "rid": "ri.SeedingAttestation.operationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeedingAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedVariety": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeedVariety",
+            "rid": "ri.SeedingAttestation.seedVariety",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedingDensity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SeedingDensity",
+            "rid": "ri.SeedingAttestation.seedingDensity",
             "status": {
               "type": "active"
             },
@@ -1969,18 +2255,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "viabilityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ViabilityScore",
-            "rid": "ri.SeedingAttestation.viabilityScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SeedingAttestation",
@@ -1992,7 +2266,7 @@
     "SoilRegenerationReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2014,7 +2288,7 @@
         "aliases": [],
         "apiName": "SoilRegenerationReport",
         "datasources": [],
-        "description": "An audit report on soil health regeneration within a field cell, tracking nutrient recovery, microbial activity, and erosion metrics.",
+        "description": "An audit report documenting soil health metrics and regeneration outcomes for a field cell.",
         "displayName": "Soil Regeneration Report",
         "icon": {
           "color": "#2D72D2",
@@ -2024,6 +2298,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SoilRegenerationReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2060,18 +2346,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "erosionRiskLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ErosionRiskLevel",
-            "rid": "ri.SoilRegenerationReport.erosionRiskLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2096,48 +2370,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAuditComplete": {
+          "isRegenerationConfirmed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAuditComplete",
-            "rid": "ri.SoilRegenerationReport.isAuditComplete",
+            "displayName": "IsRegenerationConfirmed",
+            "rid": "ri.SoilRegenerationReport.isRegenerationConfirmed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "microbialActivityScore": {
+          "nutrientIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "NutrientIndex",
+            "rid": "ri.SoilRegenerationReport.nutrientIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SoilRegenerationReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organicMatterPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MicrobialActivityScore",
-            "rid": "ri.SoilRegenerationReport.microbialActivityScore",
+            "displayName": "OrganicMatterPercent",
+            "rid": "ri.SoilRegenerationReport.organicMatterPercent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nutrientRecoveryIndex": {
+          "phLevel": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NutrientRecoveryIndex",
-            "rid": "ri.SoilRegenerationReport.nutrientRecoveryIndex",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reportDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReportDate",
-            "rid": "ri.SoilRegenerationReport.reportDate",
+            "displayName": "PhLevel",
+            "rid": "ri.SoilRegenerationReport.phLevel",
             "status": {
               "type": "active"
             },
@@ -2150,6 +2436,30 @@
             },
             "displayName": "ReportId",
             "rid": "ri.SoilRegenerationReport.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportTimestamp",
+            "rid": "ri.SoilRegenerationReport.reportTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SoilRegenerationReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2190,7 +2500,7 @@
     "WeedingPassRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2212,7 +2522,7 @@
         "aliases": [],
         "apiName": "WeedingPassRecord",
         "datasources": [],
-        "description": "A record of a herbicide-free weeding pass within a field cell, documenting coverage, method, and labour-liberation metrics.",
+        "description": "A record of a herbicide-free weeding pass executed by the Sanae autonomous weeding cell.",
         "displayName": "Weeding Pass Record",
         "icon": {
           "color": "#2D72D2",
@@ -2222,12 +2532,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coveragePercent": {
+          "areaCoveredHectares": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoveragePercent",
-            "rid": "ri.WeedingPassRecord.coveragePercent",
+            "displayName": "AreaCoveredHectares",
+            "rid": "ri.WeedingPassRecord.areaCoveredHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeedingPassRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2294,48 +2616,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "isCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.WeedingPassRecord.isComplete",
+            "displayName": "IsCompleted",
+            "rid": "ri.WeedingPassRecord.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "labourHoursSaved": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LabourHoursSaved",
-            "rid": "ri.WeedingPassRecord.labourHoursSaved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "methodCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MethodCode",
-            "rid": "ri.WeedingPassRecord.methodCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "passDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PassDate",
-            "rid": "ri.WeedingPassRecord.passDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeedingPassRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2348,6 +2646,30 @@
             },
             "displayName": "PassId",
             "rid": "ri.WeedingPassRecord.passId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PassTimestamp",
+            "rid": "ri.WeedingPassRecord.passTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeedingPassRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2377,6 +2699,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "weedDensityAfter": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WeedDensityAfter",
+            "rid": "ri.WeedingPassRecord.weedDensityAfter",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "weedDensityBefore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WeedDensityBefore",
+            "rid": "ri.WeedingPassRecord.weedDensityBefore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WeedingPassRecord",
@@ -2384,54 +2730,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sanaeFieldAgricultureRoboticsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sanaeFieldAgricultureRoboticsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sanae-field-agriculture-robotics-to-repository-anchor.FieldCell",
+          "objectTypeApiName": "FieldCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sanaeFieldAgricultureRoboticsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sanaeFieldAgricultureRoboticsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sanae-field-agriculture-robotics-to-canonical-parent.FieldCell",
+          "objectTypeApiName": "FieldCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSanae",
-    "description": "Bounded ontology for the sanae field-agriculture robotics organ, modelling field cells, seeding and weeding passes, harvest attestations, soil regeneration, and labour-liberation gates.",
+    "description": "Governed ontology for the Sanae field-agriculture robotics organ, covering field cells, seeding and harvest attestations, weeding passes, soil regeneration reports, and labour liberation gates.",
     "displayName": "Sanae Field-Agriculture Robotics Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sanae-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
